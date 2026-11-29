@@ -29,7 +29,7 @@ export function MocaBreadcrumb({ items, variant = 'stitch', className = '' }: Pr
   const sepClass = variant === 'stitch' ? 'text-outline shrink-0' : 'text-slate-300 shrink-0'
 
   return (
-    <nav aria-label="Breadcrumb" className={`w-full ${className}`}>
+    <nav aria-label="Đường dẫn" className={`w-full ${className}`}>
       <ol className="m-0 flex list-none flex-wrap items-center gap-1 p-0 w-full text-sm">
         {crumbs.map((crumb, i) => {
           const isLast = i === crumbs.length - 1

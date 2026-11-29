@@ -47,26 +47,26 @@ const ROUTES: RouteDef[] = [
       { label: 'Cài đặt' },
     ],
   },
-  { path: '/clinician', crumbs: [{ label: 'Dashboard' }] },
+  { path: '/clinician', crumbs: [{ label: 'Tổng quan' }] },
   {
     path: '/clinician/patients',
     crumbs: [
-      { label: 'Dashboard', to: '/clinician' },
+      { label: 'Tổng quan', to: '/clinician' },
       { label: 'Bệnh nhân' },
     ],
   },
   {
     path: '/clinician/reviews/:id',
     crumbs: [
-      { label: 'Dashboard', to: '/clinician' },
+      { label: 'Tổng quan', to: '/clinician' },
       { label: 'Chấm điểm' },
     ],
   },
-  { path: '/admin', crumbs: [{ label: 'Dashboard' }] },
+  { path: '/admin', crumbs: [{ label: 'Tổng quan' }] },
   {
     path: '/admin/clinicians',
     crumbs: [
-      { label: 'Dashboard', to: '/admin' },
+      { label: 'Tổng quan', to: '/admin' },
       { label: 'Quản lý bác sĩ' },
     ],
   },

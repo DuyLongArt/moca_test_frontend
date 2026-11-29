@@ -7,7 +7,7 @@ import { formatDateVi } from '../../shared/utils/format'
 import { useDoctorPatients, useDoctorReviews } from './useDoctorQueries'
 
 const DOCTOR_NAV = [
-  { to: '/clinician', label: 'Dashboard' },
+  { to: '/clinician', label: 'Tổng quan' },
   { to: '/clinician/patients', label: 'Bệnh nhân' },
 ]
 

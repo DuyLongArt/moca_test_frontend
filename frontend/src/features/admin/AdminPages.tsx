@@ -1,11 +1,11 @@
-import { Plus, Stethoscope, Users } from 'lucide-react'
+import { BarChart3, ClipboardList, Stethoscope, Users } from 'lucide-react'
 import { AppShell } from '../../shared/components/AppShell'
 import { GlassCard } from '../../shared/components/GlassCard'
 import { QueryState } from '../../shared/components/QueryState'
 import { useAdminDoctors, useAdminStats } from './useAdminQueries'
 
 const ADMIN_NAV = [
-  { to: '/admin', label: 'Dashboard' },
+  { to: '/admin', label: 'Tổng quan' },
   { to: '/admin/clinicians', label: 'Bác sĩ' },
 ]
 
@@ -16,8 +16,8 @@ export function AdminDashboardPage() {
     ? [
         { label: 'Bác sĩ', value: stats.doctorCount, icon: Stethoscope },
         { label: 'Bệnh nhân', value: stats.patientCount, icon: Users },
-        { label: 'Chờ duyệt', value: stats.pendingReviews, icon: Plus },
-        { label: 'Test tháng này', value: stats.testsThisMonth, icon: Plus },
+        { label: 'Chờ duyệt', value: stats.pendingReviews, icon: ClipboardList },
+        { label: 'Test tháng này', value: stats.testsThisMonth, icon: BarChart3 },
       ]
     : []
 

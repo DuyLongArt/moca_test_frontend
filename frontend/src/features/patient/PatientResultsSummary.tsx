@@ -106,7 +106,7 @@ export function PatientResultsSummary({
             </div>
           )}
           <div className="mt-4 space-y-1.5">
-            <div className="flex justify-between text-[10px] font-medium">
+            <div className="flex justify-between font-medium">
               <span>Thang điểm</span>
               <span>≥26 Bình thường</span>
             </div>

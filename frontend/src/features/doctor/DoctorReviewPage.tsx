@@ -20,7 +20,7 @@ import {
  * - Blue = doctor score (source of truth when reviewing)
  */
 const DOCTOR_NAV = [
-  { to: '/clinician', label: 'Dashboard' },
+  { to: '/clinician', label: 'Tổng quan' },
   { to: '/clinician/patients', label: 'Bệnh nhân' },
 ]
 
@@ -423,7 +423,7 @@ export function DoctorReviewPage() {
               to="/clinician"
               className="ml-2 font-semibold text-blue-900 underline"
             >
-              Về dashboard
+              Về tổng quan
             </Link>
           </div>
         )}

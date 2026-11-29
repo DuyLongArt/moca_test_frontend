@@ -206,7 +206,7 @@ export function LandingPage() {
           type="button"
           onClick={() => setMenuOpen((v) => !v)}
           className="flex h-10 w-10 items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-low"
-          aria-label="Menu"
+          aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'}
           aria-expanded={menuOpen}
           aria-controls="landing-menu"
         >
