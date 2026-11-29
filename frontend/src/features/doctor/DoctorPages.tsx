@@ -23,20 +23,20 @@ export function DoctorDashboardPage() {
     <AppShell title="Bác sĩ" nav={DOCTOR_NAV}>
       <div className="mb-4 grid shrink-0 gap-3 sm:grid-cols-2">
         <GlassCard>
-          <p className="text-sm text-slate-500">Chờ duyệt</p>
+          <p className="text-sm text-on-surface-variant">Chờ duyệt</p>
           <p className="text-3xl font-bold text-amber-600">
             {isLoading ? '…' : error ? '—' : reviews.length}
           </p>
         </GlassCard>
         <GlassCard>
-          <p className="text-sm text-slate-500">Bệnh nhân</p>
-          <p className="text-3xl font-bold text-blue-600">
+          <p className="text-sm text-on-surface-variant">Bệnh nhân</p>
+          <p className="text-3xl font-bold text-primary">
             {patientsLoading ? '…' : patientsError ? '—' : patients.length}
           </p>
         </GlassCard>
       </div>
 
-      <h2 className="mb-2 flex shrink-0 items-center gap-2 text-base font-bold text-slate-900">
+      <h2 className="mb-2 flex shrink-0 items-center gap-2 text-base font-bold text-on-surface">
         <AlertCircle size={20} className="text-amber-600" />
         Hàng chờ chấm điểm
       </h2>
@@ -46,7 +46,7 @@ export function DoctorDashboardPage() {
         error={error}
         isEmpty={reviews.length === 0}
         empty={
-          <p className="py-8 text-center text-sm text-slate-500">
+          <p className="py-8 text-center text-sm text-on-surface-variant">
             Không có bài nào chờ duyệt.
           </p>
         }
@@ -58,15 +58,15 @@ export function DoctorDashboardPage() {
               className="flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:justify-between"
             >
               <div>
-                <p className="font-bold text-slate-900">{item.patientName}</p>
-                <p className="text-sm text-slate-600">
+                <p className="font-bold text-on-surface">{item.patientName}</p>
+                <p className="text-sm text-on-surface-variant">
                   Nộp {formatDateVi(item.submittedAt)} · Điểm tạm{' '}
                   {item.provisionalScore}/30
                 </p>
               </div>
               <Link
                 to={`/clinician/reviews/${item.id}`}
-                className="rounded-2xl bg-blue-600 px-4 py-2 text-center text-sm font-bold text-white hover:bg-blue-700"
+                className="rounded-2xl bg-primary px-4 py-2 text-center text-sm font-bold text-on-primary hover:bg-primary-container"
               >
                 Chấm điểm
               </Link>
@@ -83,7 +83,7 @@ export function DoctorPatientsPage() {
 
   return (
     <AppShell title="Bệnh nhân chỉ định" nav={DOCTOR_NAV}>
-      <div className="mb-4 flex items-center gap-2 text-slate-600">
+      <div className="mb-4 flex items-center gap-2 text-on-surface-variant">
         <Users size={18} />
         <span>Danh sách bệnh nhân được gán cho bạn</span>
       </div>
@@ -92,7 +92,7 @@ export function DoctorPatientsPage() {
         error={error}
         isEmpty={patients.length === 0}
         empty={
-          <p className="py-8 text-center text-sm text-slate-500">
+          <p className="py-8 text-center text-sm text-on-surface-variant">
             Chưa có bệnh nhân được gán cho bạn.
           </p>
         }
@@ -100,8 +100,8 @@ export function DoctorPatientsPage() {
         <div className="space-y-3">
           {patients.map((p) => (
             <GlassCard key={p.id}>
-              <p className="font-bold text-slate-900">{p.name}</p>
-              <p className="text-sm text-slate-600">
+              <p className="font-bold text-on-surface">{p.name}</p>
+              <p className="text-sm text-on-surface-variant">
                 Lần test gần nhất: {formatDateVi(p.lastTestAt)} · {p.lastScoreLabel}
                 /30
               </p>

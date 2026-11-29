@@ -52,7 +52,7 @@ export function QueryState({ isLoading, error, children, empty, isEmpty }: Props
           onClick={() => void retry()}
           disabled={retrying}
           aria-busy={retrying}
-          className="mt-3 inline-flex h-9 items-center gap-2 rounded-lg border border-red-300 bg-white px-3 text-sm font-medium text-red-800 transition-colors hover:bg-red-100 disabled:opacity-60"
+          className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-red-300 bg-white px-3 text-sm font-medium text-red-800 transition-colors hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
         >
           <RefreshCw size={15} className={retrying ? 'animate-spin' : undefined} />
           {retrying ? 'Đang thử lại…' : 'Thử lại'}
