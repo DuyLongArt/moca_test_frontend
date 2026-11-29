@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, MailCheck } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { getApiErrorMessage } from '../../shared/utils/apiError'
 import { requestPasswordReset, type PasswordResetRole } from './auth.api'
 import { AuthPageShell, authInputClass, authPrimaryBtn } from './AuthPageShell'
 
@@ -19,8 +20,10 @@ export function ForgotPasswordPage() {
     try {
       await requestPasswordReset(email.trim(), role)
       setSubmitted(true)
-    } catch {
-      setError('Không gửi được liên kết đặt lại. Vui lòng thử lại sau.')
+    } catch (err) {
+      setError(
+        getApiErrorMessage(err, 'Không gửi được liên kết đặt lại. Vui lòng thử lại sau.'),
+      )
     } finally {
       setSubmitting(false)
     }

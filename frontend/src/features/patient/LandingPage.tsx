@@ -184,6 +184,12 @@ export function LandingPage() {
 
   return (
     <div className="app-shell elderly-layout bg-background text-on-background">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-900"
+      >
+        Đi đến nội dung chính
+      </a>
       {/* ── HEADER ── */}
       <header className="relative z-40 flex h-28 shrink-0 items-center justify-between border-b border-outline-variant bg-surface px-[var(--stitch-margin-mobile)]">
         <img
@@ -225,7 +231,12 @@ export function LandingPage() {
       </header>
 
       {/* ── SCROLL BODY ── */}
-      <main ref={mainRef} className="app-shell__main overflow-y-auto pb-24">
+      <main
+        ref={mainRef}
+        id="main-content"
+        tabIndex={-1}
+        className="app-shell__main overflow-y-auto pb-24"
+      >
         {/* Hero — flat, no nested card */}
         <section className="px-[var(--stitch-margin-mobile)] pt-8 pb-6">
           <h1 className="text-3xl font-bold leading-tight text-on-surface sm:text-4xl">

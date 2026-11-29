@@ -17,7 +17,7 @@ import {
 /**
  * Score source colors (clinician review UI):
  * - Amber / yellow = AI suggestion only (assist, not final)
- * - Emerald / green = doctor score (source of truth when reviewing)
+ * - Blue = doctor score (source of truth when reviewing)
  */
 const DOCTOR_NAV = [
   { to: '/clinician', label: 'Dashboard' },
@@ -176,7 +176,7 @@ function SectionReviewCard({
               {section.autoScore}/{section.maxPoints}
             </strong>
             {isAdjusted && (
-              <span className="ml-2 text-emerald-700">
+              <span className="ml-2 text-blue-700">
                 (bác sĩ chỉnh thành {value}/{section.maxPoints})
               </span>
             )}
@@ -184,16 +184,16 @@ function SectionReviewCard({
         </div>
       )}
 
-      {/* Green/emerald: doctor judgment — final section score when approved */}
-      <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
-        <p className="flex items-center gap-2 text-sm font-semibold text-emerald-800">
-          <span className="rounded-md bg-emerald-200 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-emerald-900">
+      {/* Blue: doctor judgment — final section score when approved */}
+      <div className="mt-4 rounded-2xl border border-blue-200 bg-blue-50/60 p-4">
+        <p className="flex items-center gap-2 text-sm font-semibold text-blue-800">
+          <span className="rounded-md bg-blue-200 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-blue-900">
             BS
           </span>
           Điểm bác sĩ
         </p>
         {readOnly ? (
-          <p className="mt-1 text-lg font-bold text-emerald-700">
+          <p className="mt-1 text-lg font-bold text-blue-700">
             {section.doctorScore ?? section.autoScore ?? 0}/{section.maxPoints}
           </p>
         ) : (
@@ -203,11 +203,11 @@ function SectionReviewCard({
               aria-label={`Giảm điểm ${section.label}`}
               disabled={displayValue <= 0}
               onClick={() => bump(-1)}
-              className="flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-200 bg-white text-emerald-800 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200 bg-white text-blue-800 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Minus size={18} />
             </button>
-            <span className="min-w-[3rem] text-center text-xl font-bold text-emerald-700">
+            <span className="min-w-[3rem] text-center text-xl font-bold text-blue-700">
               {displayValue}
             </span>
             <button
@@ -215,11 +215,11 @@ function SectionReviewCard({
               aria-label={`Tăng điểm ${section.label}`}
               disabled={displayValue >= section.maxPoints}
               onClick={() => bump(1)}
-              className="flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-200 bg-white text-emerald-800 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200 bg-white text-blue-800 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Plus size={18} />
             </button>
-            <span className="text-sm text-emerald-700/70">/ {section.maxPoints}</span>
+            <span className="text-sm text-blue-700/70">/ {section.maxPoints}</span>
           </div>
         )}
       </div>
@@ -250,11 +250,11 @@ function ScoreOverviewBar({
           <strong className="text-amber-700">{autoScore}</strong>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="rounded-md bg-emerald-200 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-900">
+          <span className="rounded-md bg-blue-200 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-900">
             BS
           </span>
           Điểm bác sĩ:{' '}
-          <strong className="text-emerald-700">{doctorScore}</strong>
+          <strong className="text-blue-700">{doctorScore}</strong>
         </span>
         <span>
           Tổng:{' '}
@@ -262,7 +262,7 @@ function ScoreOverviewBar({
             {total}/30
           </strong>
           {educationBonus > 0 && (
-            <span className="text-emerald-700"> (+{educationBonus} học vấn)</span>
+            <span className="text-blue-700"> (+{educationBonus} học vấn)</span>
           )}
         </span>
       </div>
@@ -367,7 +367,7 @@ export function DoctorReviewPage() {
             {session.setId} · {formatDateTimeVi(session.submittedAt)}
           </p>
           {isFinalized ? (
-            <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">
+            <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800">
               Đã duyệt · {session.finalScore}/30 — {session.classification}
             </div>
           ) : (
@@ -415,13 +415,13 @@ export function DoctorReviewPage() {
           <div
             role="status"
             aria-live="polite"
-            className="mt-4 rounded-2xl bg-green-50 p-4 text-sm text-green-800"
+            className="mt-4 rounded-2xl bg-blue-50 p-4 text-sm text-blue-800"
           >
             Đã duyệt thành công! Điểm chính thức:{' '}
             {approveMutation.data?.finalScore ?? session.finalScore ?? '—'}/30.
             <Link
               to="/clinician"
-              className="ml-2 font-semibold text-green-900 underline"
+              className="ml-2 font-semibold text-blue-900 underline"
             >
               Về dashboard
             </Link>
@@ -441,7 +441,7 @@ export function DoctorReviewPage() {
       {!isFinalized && sectionsToReview.length > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur lg:static lg:mt-6 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
           <div className="mx-auto flex max-w-5xl flex-wrap gap-3">
-            {/* Amber = copy AI into doctor fields; green = commit doctor scores */}
+            {/* Amber = copy AI into doctor fields; blue = commit doctor scores */}
             <button
               type="button"
               onClick={handleAcceptAi}
@@ -453,7 +453,7 @@ export function DoctorReviewPage() {
               type="button"
               onClick={handleApprove}
               disabled={approveMutation.isPending}
-              className="rounded-2xl bg-emerald-600 px-5 py-3 font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
+              className="rounded-2xl bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-700 disabled:opacity-50"
             >
               {approveMutation.isPending ? 'Đang duyệt…' : 'Lưu & hoàn tất duyệt'}
             </button>

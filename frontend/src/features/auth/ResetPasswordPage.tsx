@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, CheckCircle2, Eye, EyeOff } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { getApiErrorMessage } from '../../shared/utils/apiError'
 import { resetPassword, type PasswordResetRole } from './auth.api'
 import { AuthPageShell, authInputClass, authPrimaryBtn } from './AuthPageShell'
 
@@ -37,8 +38,13 @@ export function ResetPasswordPage() {
     try {
       await resetPassword(token, password, role)
       setDone(true)
-    } catch {
-      setError('Không đặt lại được mật khẩu. Liên kết có thể đã hết hạn hoặc đã được dùng.')
+    } catch (err) {
+      setError(
+        getApiErrorMessage(
+          err,
+          'Không đặt lại được mật khẩu. Liên kết có thể đã hết hạn hoặc đã được dùng.',
+        ),
+      )
     } finally {
       setSubmitting(false)
     }

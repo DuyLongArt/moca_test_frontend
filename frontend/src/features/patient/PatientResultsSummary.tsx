@@ -20,12 +20,14 @@ export function PatientResultsSummary({
   const rootRef = useRef<HTMLDivElement>(null)
   const [exporting, setExporting] = useState(false)
   const [exportError, setExportError] = useState<string | null>(null)
+  const [exported, setExported] = useState(false)
 
   async function handleExportPdf() {
     const el = rootRef.current
     if (!el || exporting) return
     setExporting(true)
     setExportError(null)
+    setExported(false)
 
     // html2canvas-pro renders the glass cards' backdrop-filter: blur(12px),
     // which makes the whole PDF look soft. Disable it for the capture.
@@ -69,6 +71,7 @@ export function PatientResultsSummary({
         heightLeft -= printableHeight
       }
       pdf.save(`moca-ket-qua-${session.id}.pdf`)
+      setExported(true)
     } catch {
       setExportError('Không xuất được PDF. Vui lòng thử lại.')
     } finally {
@@ -150,6 +153,7 @@ export function PatientResultsSummary({
             type="button"
             onClick={handleExportPdf}
             disabled={exporting}
+            aria-busy={exporting}
             className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-primary py-3 text-sm font-semibold text-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <FileDown size={18} />
@@ -158,6 +162,11 @@ export function PatientResultsSummary({
           {exportError && (
             <p role="alert" className="mt-2 text-center text-sm font-medium text-error">
               {exportError}
+            </p>
+          )}
+          {exported && (
+            <p role="status" className="mt-2 text-center text-sm font-medium text-primary">
+              Đã xuất PDF.
             </p>
           )}
         </section>
