@@ -37,7 +37,7 @@ export function ForgotPasswordPage() {
       >
         <div className="flex flex-col items-center gap-4 py-4 text-center">
           <MailCheck size={44} className="text-primary" />
-          <p className="text-sm text-on-surface-variant">
+          <p role="status" className="text-sm text-on-surface-variant">
             Nếu tài khoản tồn tại, bạn sẽ nhận được liên kết đặt lại mật khẩu trong email.
             Liên kết có hiệu lực trong 30 phút.
           </p>

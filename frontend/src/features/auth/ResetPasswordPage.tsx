@@ -55,7 +55,7 @@ export function ResetPasswordPage() {
       <AuthPageShell title="Đặt lại mật khẩu" subtitle="Mật khẩu đã được cập nhật.">
         <div className="flex flex-col items-center gap-4 py-4 text-center">
           <CheckCircle2 size={44} className="text-primary" />
-          <p className="text-sm text-on-surface-variant">
+          <p role="status" className="text-sm text-on-surface-variant">
             Bạn có thể đăng nhập bằng mật khẩu mới.
           </p>
           <Link to={role === 'patient' ? '/entry' : '/login'} className={authPrimaryBtn}>

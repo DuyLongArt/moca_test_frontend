@@ -217,7 +217,7 @@ function AudioGuide({ text, speech, autoLines }) {
         }
         style={{ minHeight: 44, fontSize: "1rem" }}
         disabled={!speech.supported || !speech.vietnameseVoiceAvailable}
-        aria-label="Phát hướng dẫn bằng giọng nói"
+        aria-label={speech.speaking ? "Dừng hướng dẫn bằng giọng nói" : "Phát hướng dẫn bằng giọng nói"}
       >
         {speech.speaking ? <VolumeX size={18} /> : <Volume2 size={18} />}
         {speech.speaking ? "Dừng nghe" : "Nghe hướng dẫn"}

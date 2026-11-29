@@ -14,11 +14,21 @@ export function AuthPageShell({ title, subtitle, children }: Props) {
 
   return (
     <div className="app-shell bg-background text-on-background">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-900"
+      >
+        Đi đến nội dung chính
+      </a>
       <header className="flex h-12 shrink-0 items-center justify-center border-b border-outline-variant/40 bg-surface px-[var(--stitch-margin-mobile)]">
         <h1 className="text-lg font-semibold text-primary">MoCA Việt</h1>
       </header>
 
-      <main className="app-shell__main app-shell__main--center px-[var(--stitch-margin-mobile)]">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="app-shell__main app-shell__main--center px-[var(--stitch-margin-mobile)]"
+      >
         <div className="mx-auto w-full max-w-md">
           <section className="mb-5 text-center">
             <h2 className="text-2xl font-semibold tracking-tight text-on-background">{title}</h2>

@@ -64,7 +64,7 @@ export function AdminDoctorsPage() {
               </div>
               <span
                 className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${
-                  d.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'
+                  d.active ? 'bg-primary/10 text-primary' : 'bg-slate-100 text-slate-600'
                 }`}
               >
                 {d.active ? 'Hoạt động' : 'Tắt'}
