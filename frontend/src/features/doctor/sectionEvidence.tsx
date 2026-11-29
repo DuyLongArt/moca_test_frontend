@@ -106,10 +106,7 @@ function LanguageEvidence({ raw }: { raw: RawAnswers }) {
   const fluency = asObject(raw.section_6)
   const fluencyText = textOf(raw.section_6_text)
 
-  const sentences = [0, 1].map((idx) => {
-    const entry = asObject(s5[String(idx)]) ?? asObject(s5[idx as unknown as string])
-    return entry
-  })
+  const sentences = [0, 1].map((idx) => asObject(s5[String(idx)]))
 
   return (
     <EvidenceBlock title="Câu trả lời bệnh nhân">

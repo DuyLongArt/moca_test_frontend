@@ -1,9 +1,10 @@
 import { MocaPatientLayout } from '../../shared/components/layout/MocaPatientLayout'
 import { QueryState } from '../../shared/components/QueryState'
 import { appointmentStatusVi, formatDateTimeVi } from '../../shared/utils/format'
+import type { Appointment } from '../../shared/types/session'
 import { usePatientAppointments } from './usePatientQueries'
 
-const statusClass = {
+const statusClass: Record<Appointment['status'], string> = {
   SCHEDULED: 'bg-primary-fixed text-on-primary-fixed-variant',
   COMPLETED: 'bg-secondary-container text-on-secondary-container',
   CANCELLED: 'bg-surface-container text-outline line-through',

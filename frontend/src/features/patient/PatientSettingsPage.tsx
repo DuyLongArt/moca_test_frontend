@@ -12,11 +12,6 @@ import { useUpdatePatientProfile } from './usePatientQueries'
 const inputClass =
   'stitch-input w-full h-11 px-4 bg-surface-container-lowest border border-outline-variant rounded-lg text-sm text-on-surface placeholder:text-outline'
 
-function displayGender(gender?: string) {
-  if (!gender) return '—'
-  return gender
-}
-
 export function PatientSettingsPage() {
   const user = useAuthStore((s) => s.user)
   const updateProfile = useUpdatePatientProfile()
@@ -237,7 +232,7 @@ export function PatientSettingsPage() {
                 </div>
                 <div>
                   <p className="mb-0.5 text-xs font-semibold uppercase tracking-wider text-outline">Giới tính</p>
-                  <p className="text-base text-on-surface">{displayGender(user?.gender)}</p>
+                  <p className="text-base text-on-surface">{user?.gender || '—'}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -267,7 +262,6 @@ export function PatientSettingsPage() {
           </div>
         )}
 
-    
       </div>
     </MocaPatientLayout>
   )
