@@ -1,7 +1,7 @@
 import {
   Cake, GraduationCap, Mail, Phone, Pencil, User,
 } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useAuthStore } from '../../stores/authStore'
 import { MocaPatientLayout } from '../../shared/components/layout/MocaPatientLayout'
 import { getApiErrorMessage } from '../../shared/utils/apiError'
@@ -31,6 +31,11 @@ export function PatientSettingsPage() {
   )
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
+  const savedRef = useRef<HTMLParagraphElement>(null)
+
+  useEffect(() => {
+    if (saved) savedRef.current?.focus({ preventScroll: true })
+  }, [saved])
 
   const initials = user?.fullName
     ?.split(' ')
@@ -91,7 +96,12 @@ export function PatientSettingsPage() {
                 Chỉnh sửa hồ sơ
               </button>
               {saved && (
-                <p role="status" className="text-sm font-medium text-primary">
+                <p
+                  ref={savedRef}
+                  tabIndex={-1}
+                  role="status"
+                  className="text-sm font-medium text-primary"
+                >
                   Đã lưu thông tin cá nhân.
                 </p>
               )}

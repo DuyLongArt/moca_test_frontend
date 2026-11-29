@@ -194,7 +194,7 @@ function useSpeech(lang = "vi-VN") {
    ========================================================================== */
 function ProgressBar({ value, currentStep, totalSteps = 9 }) {
   return (
-    <header className="moca-progress" role="progressbar" aria-label="Tiến độ bài kiểm tra" aria-valuenow={currentStep} aria-valuemin={1} aria-valuemax={totalSteps}>
+    <header className="moca-progress" role="progressbar" aria-label="Tiến độ bài kiểm tra" aria-valuenow={currentStep} aria-valuemin={1} aria-valuemax={totalSteps} aria-valuetext={`Phần ${currentStep} trên ${totalSteps}`}>
       <p className="moca-progress__label">
         Phần {currentStep} trên {totalSteps}
       </p>
@@ -234,7 +234,9 @@ function AudioGuide({ text, speech, autoLines }) {
 }
 
 function StepShell({ title, badge, instruction, autoLines, speech, children, footer }) {
+  const titleRef = useRef(null);
   useEffect(() => {
+    titleRef.current?.focus({ preventScroll: true });
     // LOGIC: only auto-read when a real Vietnamese voice exists — otherwise the
     // browser falls back to an English voice, which confuses elderly patients.
     if (instruction && speech.supported && speech.vietnameseVoiceAvailable)
@@ -246,7 +248,7 @@ function StepShell({ title, badge, instruction, autoLines, speech, children, foo
     <div className="moca-shell">
       <article className="moca-card">
         {badge && <p className="moca-badge">{badge}</p>}
-        <h1 className="moca-title">{title}</h1>
+        <h1 ref={titleRef} tabIndex={-1} className="moca-title">{title}</h1>
         {instruction && (
           <AudioGuide text={instruction} autoLines={autoLines} speech={speech} />
         )}
