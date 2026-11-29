@@ -52,6 +52,10 @@ export function LandingPage() {
   const menuRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
+  useEffect(() => {
+    document.title = 'Đánh giá MoCA | MoCA Việt'
+  }, [])
+
   const phoneCheck = validateVnPhone(phone)
 
   const openPhoneSheet = () => {

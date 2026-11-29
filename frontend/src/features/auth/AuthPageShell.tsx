@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 
 type Props = {
   title: string
@@ -8,6 +8,10 @@ type Props = {
 
 /* LAYOUT: header brand | centered card | form inside card */
 export function AuthPageShell({ title, subtitle, children }: Props) {
+  useEffect(() => {
+    document.title = `${title} | MoCA Việt`
+  }, [title])
+
   return (
     <div className="app-shell bg-background text-on-background">
       <header className="flex h-12 shrink-0 items-center justify-center border-b border-outline-variant/40 bg-surface px-[var(--stitch-margin-mobile)]">

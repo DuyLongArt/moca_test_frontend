@@ -40,6 +40,13 @@ const ROUTES: RouteDef[] = [
       { label: 'Đổi bác sĩ' },
     ],
   },
+  {
+    path: '/patient/settings',
+    crumbs: [
+      { label: 'Trang chủ', to: '/patient' },
+      { label: 'Cài đặt' },
+    ],
+  },
   { path: '/clinician', crumbs: [{ label: 'Dashboard' }] },
   {
     path: '/clinician/patients',
