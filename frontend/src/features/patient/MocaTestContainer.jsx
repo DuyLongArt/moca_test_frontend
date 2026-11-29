@@ -226,7 +226,9 @@ function AudioGuide({ text, speech, autoLines }) {
       </button>
       {(!speech.supported || !speech.vietnameseVoiceAvailable) && (
         <p className="mt-3 text-base text-[var(--moca-muted)]">
-          Thiết bị chưa cài giọng đọc tiếng Việt — vui lòng đọc hướng dẫn phía trên.
+          {!speech.supported
+            ? 'Trình duyệt này không hỗ trợ giọng đọc — vui lòng đọc hướng dẫn phía trên.'
+            : 'Thiết bị chưa cài giọng đọc tiếng Việt — vui lòng đọc hướng dẫn phía trên.'}
         </p>
       )}
     </div>

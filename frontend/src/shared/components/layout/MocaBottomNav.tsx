@@ -22,7 +22,7 @@ export function MocaBottomNav() {
           end={'end' in item ? item.end : undefined}
           className={({ isActive }) =>
             [
-              'flex flex-col items-center justify-center rounded-xl px-4 py-1 transition-transform active:scale-90',
+              'flex flex-col items-center justify-center rounded-xl px-4 py-1 transition-transform active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
               isActive
                 ? 'bg-primary/10 text-primary'
                 : 'text-on-surface-variant hover:bg-surface-container-low',

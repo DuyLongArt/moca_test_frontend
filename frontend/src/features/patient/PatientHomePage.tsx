@@ -62,7 +62,7 @@ export function PatientHomePage() {
           <Link
             key={item.to}
             to={item.to}
-            className="group flex flex-col items-start gap-2 rounded-xl border border-outline-variant bg-surface-container-lowest p-3 text-left transition-all hover:border-primary/40 active:scale-[0.98] sm:flex-row sm:gap-3 sm:p-4"
+            className="group flex flex-col items-start gap-2 rounded-xl border border-outline-variant bg-surface-container-lowest p-3 text-left transition-all hover:border-primary/40 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-row sm:gap-3 sm:p-4"
           >
             <div
               className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg ${item.color} sm:h-15 sm:w-15`}
