@@ -126,7 +126,12 @@ export function ResetPasswordPage() {
           </p>
         )}
 
-        <button type="submit" disabled={submitting} className={`w-full ${authPrimaryBtn}`}>
+        <button
+          type="submit"
+          disabled={submitting}
+          aria-busy={submitting}
+          className={`w-full ${authPrimaryBtn}`}
+        >
           <span>{submitting ? 'Đang lưu…' : 'Đặt lại mật khẩu'}</span>
           <ArrowRight size={18} />
         </button>

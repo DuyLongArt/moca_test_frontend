@@ -8,6 +8,7 @@ import {
 import { ATTENTION, QUESTION_BANK, pickRandomSetId } from "../../data/mocaQuestionBank";
 import { useAuthStore } from "../../stores/authStore";
 import { useSubmitSession } from "./usePatientQueries";
+import { getApiErrorMessage } from "../../shared/utils/apiError";
 import "./mocaExam.css";
 import {
   hasRecording,
@@ -31,6 +32,7 @@ import {
 
 /* Set low (e.g. 10) while testing the delay-lock; 300 is the clinical value. */
 const DELAY_LOCK_SECONDS = 300;
+const SUBMIT_ERROR_FALLBACK = "Không gửi được — kiểm tra kết nối máy chủ.";
 
 /* =============================================================================
    UTILITIES
@@ -1818,7 +1820,7 @@ function gradeTest(set, answers, educationYears) {
   return { rows, autoTotal, bonus, provisional, reviewMax, classification, tone };
 }
 
-function ResultsSummary({ set, answers, profile, onRestart, submitStatus, onRetrySubmit }) {
+function ResultsSummary({ set, answers, profile, onRestart, submitStatus, submitError, onRetrySubmit }) {
   const result = useMemo(
     () => gradeTest(set, answers, profile.education_years),
     [set, answers, profile.education_years]
@@ -1884,7 +1886,7 @@ function ResultsSummary({ set, answers, profile, onRestart, submitStatus, onRetr
           {submitStatus === "success" && "Bài làm đã gửi · chờ bác sĩ duyệt."}
           {submitStatus === "error" && (
             <span className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <span role="alert" className="text-[#b91c1c]">Không gửi được — kiểm tra kết nối máy chủ.</span>
+              <span role="alert" className="text-[#b91c1c]">{submitError}</span>
               <button
                 type="button"
                 onClick={onRetrySubmit}
@@ -1972,6 +1974,7 @@ export default function MocaTestContainer() {
   const submitStarted = useRef(false);
   const submitInFlight = useRef(false);
   const [submitStatus, setSubmitStatus] = useState("idle");
+  const [submitError, setSubmitError] = useState(null);
 
   const [profile, setProfile] = useState({
     phone: authUser?.id ?? "",
@@ -2016,12 +2019,14 @@ export default function MocaTestContainer() {
     navDirectionRef.current = "forward";
     submitStarted.current = false;
     setSubmitStatus("idle");
+    setSubmitError(null);
   };
 
   const doSubmit = useCallback(() => {
     if (submitInFlight.current) return;
     submitInFlight.current = true;
     setSubmitStatus("pending");
+    setSubmitError(null);
     submitSession.mutate(
       {
         setId: profile.selected_set_id,
@@ -2030,7 +2035,10 @@ export default function MocaTestContainer() {
       },
       {
         onSuccess: () => setSubmitStatus("success"),
-        onError: () => setSubmitStatus("error"),
+        onError: (error) => {
+          setSubmitError(getApiErrorMessage(error, SUBMIT_ERROR_FALLBACK));
+          setSubmitStatus("error");
+        },
         onSettled: () => {
           submitInFlight.current = false;
         },
@@ -2125,6 +2133,7 @@ export default function MocaTestContainer() {
             profile={profile}
             onRestart={restart}
             submitStatus={submitStatus}
+            submitError={submitError}
             onRetrySubmit={doSubmit}
           />
         </div>

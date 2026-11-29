@@ -82,7 +82,12 @@ export function ForgotPasswordPage() {
           </p>
         )}
 
-        <button type="submit" disabled={submitting} className={`w-full ${authPrimaryBtn}`}>
+        <button
+          type="submit"
+          disabled={submitting}
+          aria-busy={submitting}
+          className={`w-full ${authPrimaryBtn}`}
+        >
           <span>{submitting ? 'Đang gửi…' : 'Gửi liên kết đặt lại'}</span>
           <ArrowRight size={18} />
         </button>

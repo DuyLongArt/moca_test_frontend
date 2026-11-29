@@ -95,7 +95,7 @@ export function LoginPage() {
         )}
 
         <div className="mt-1 flex gap-3">
-          <button type="submit" disabled={submitting} className={authPrimaryBtn}>
+          <button type="submit" disabled={submitting} aria-busy={submitting} className={authPrimaryBtn}>
             <span>{submitting ? 'Đang đăng nhập…' : 'Đăng nhập'}</span>
             <ArrowRight size={18} />
           </button>

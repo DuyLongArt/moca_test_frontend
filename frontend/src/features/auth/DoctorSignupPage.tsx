@@ -142,7 +142,12 @@ export function DoctorSignupPage() {
           </p>
         )}
 
-        <button type="submit" disabled={submitting} className={`mt-1 w-full ${authPrimaryBtn}`}>
+        <button
+          type="submit"
+          disabled={submitting}
+          aria-busy={submitting}
+          className={`mt-1 w-full ${authPrimaryBtn}`}
+        >
           <span>{submitting ? 'Đang tạo tài khoản…' : 'Đăng ký'}</span>
           <ArrowRight size={18} />
         </button>

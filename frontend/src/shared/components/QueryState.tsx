@@ -18,7 +18,10 @@ export function QueryState({ isLoading, error, children, empty, isEmpty }: Props
   const retry = async () => {
     setRetrying(true)
     try {
-      await queryClient.refetchQueries({ type: 'active' })
+      await queryClient.refetchQueries({
+        type: 'active',
+        predicate: (query) => query.state.status === 'error',
+      })
     } finally {
       setRetrying(false)
     }

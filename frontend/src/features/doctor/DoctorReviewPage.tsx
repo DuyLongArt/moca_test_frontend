@@ -310,7 +310,11 @@ export function DoctorReviewPage() {
   if (isLoading) {
     return (
       <AppShell title="Chấm điểm bài làm" nav={DOCTOR_NAV}>
-        <div className="flex items-center justify-center gap-2 py-12 text-slate-500">
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex items-center justify-center gap-2 py-12 text-slate-500"
+        >
           <Loader2 size={20} className="animate-spin" />
           Đang tải…
         </div>

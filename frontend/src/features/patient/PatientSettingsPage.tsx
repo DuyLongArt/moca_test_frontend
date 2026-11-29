@@ -185,6 +185,7 @@ export function PatientSettingsPage() {
               <button
                 type="submit"
                 disabled={updateProfile.isPending}
+                aria-busy={updateProfile.isPending}
                 className="flex-1 rounded-lg bg-primary py-2.5 text-sm font-medium text-on-primary disabled:opacity-60"
               >
                 {updateProfile.isPending ? 'Đang lưu…' : 'Lưu'}
