@@ -131,15 +131,15 @@ export function PatientResultsSummary({
           <h3 className="text-sm font-semibold text-on-surface">Thông tin phiên</h3>
           <div className="mt-2 space-y-2 text-sm">
             <div>
-              <p className="text-[10px] text-outline">Bệnh nhân</p>
+              <p className="text-outline">Bệnh nhân</p>
               <p className="font-semibold">{patientName}</p>
             </div>
             <div>
-              <p className="text-[10px] text-outline">Ngày làm bài</p>
+              <p className="text-outline">Ngày làm bài</p>
               <p className="font-semibold">{formatDateVi(session.submittedAt)}</p>
             </div>
             <div>
-              <p className="text-[10px] text-outline">Mã đề</p>
+              <p className="text-outline">Mã đề</p>
               <p className="font-semibold">{session.setId}</p>
             </div>
           </div>

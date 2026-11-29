@@ -24,7 +24,7 @@ export function MocaBottomNav() {
             [
               'flex flex-col items-center justify-center rounded-xl px-4 py-1 transition-transform active:scale-90',
               isActive
-                ? 'bg-secondary-container text-on-secondary-container'
+                ? 'bg-primary/10 text-primary'
                 : 'text-on-surface-variant hover:bg-surface-container-low',
             ].join(' ')
           }

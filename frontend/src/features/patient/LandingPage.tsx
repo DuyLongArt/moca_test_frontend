@@ -345,6 +345,7 @@ export function LandingPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="landing-sheet-title"
+            aria-describedby="landing-sheet-help"
             onSubmit={(e) => { e.preventDefault(); handleContinue() }}
             className="relative my-auto w-full max-w-lg shrink-0 rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-xl"
           >
@@ -359,7 +360,7 @@ export function LandingPage() {
                 <X size={20} />
               </button>
             </div>
-            <p className="text-sm text-on-surface-variant">
+            <p id="landing-sheet-help" className="text-sm text-on-surface-variant">
               Nhập số điện thoại và mật khẩu để bắt đầu bài đánh giá MoCA.
             </p>
             <div className="mt-4 space-y-3">
@@ -445,6 +446,7 @@ export function LandingPage() {
             <button
               type="submit"
               disabled={submitting}
+              aria-busy={submitting}
               className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary text-base font-bold text-on-primary disabled:opacity-60"
             >
               {submitting ? 'Đang xử lý…' : 'Bắt đầu đánh giá'}

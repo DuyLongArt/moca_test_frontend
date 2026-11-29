@@ -37,7 +37,7 @@ export function PatientAppointmentsPage() {
                 </p>
               </div>
               <span
-                className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusClass[a.status]}`}
+                className={`shrink-0 rounded-full px-2 py-0.5 font-semibold ${statusClass[a.status]}`}
               >
                 {appointmentStatusVi(a.status)}
               </span>

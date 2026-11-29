@@ -96,6 +96,7 @@ export function PatientResultsPage() {
               </div>
             )}
             <PatientResultsSummary
+              key={activeSession.id}
               session={activeSession}
               patientName={patientName ?? undefined}
             />

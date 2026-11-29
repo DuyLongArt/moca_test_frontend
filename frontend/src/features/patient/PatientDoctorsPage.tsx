@@ -56,7 +56,7 @@ export function PatientDoctorsPage() {
                   <div className="flex items-center gap-2">
                     <p className="font-semibold text-on-surface">{d.name}</p>
                     {d.isCurrent && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-800">
                         <Star size={10} />
                         Đang phụ trách
                       </span>
