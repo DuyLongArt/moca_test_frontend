@@ -4,8 +4,9 @@
   --moca-surface: #ffffff;
   --moca-text: #1d1d1f;
   --moca-muted: #6e6e73;
-  --moca-accent: #0071e3;
-  --moca-accent-hover: #0077ed;
+  --moca-primary: var(--stitch-primary);
+  --moca-accent: var(--stitch-primary);
+  --moca-accent-hover: #1d4ed8;
   --moca-fill: #f5f5f7;
   --moca-separator: rgba(0, 0, 0, 0.08);
   --moca-radius: 14px;
@@ -223,8 +224,9 @@
 }
 
 .moca-btn-primary:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.35);
+  outline: 2px solid var(--moca-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.35);
 }
 
 .moca-btn-ghost {
@@ -245,7 +247,7 @@
 }
 
 .moca-btn-ghost:hover:not(:disabled) {
-  background: rgba(0, 113, 227, 0.08);
+  background: rgba(37, 99, 235, 0.08);
 }
 
 .moca-btn-ghost:disabled {
@@ -254,8 +256,9 @@
 }
 
 .moca-btn-ghost:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.25);
+  outline: 2px solid var(--moca-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
 }
 
 .moca-field {
@@ -278,8 +281,13 @@
 .moca-field:focus {
   outline: none;
   border-color: var(--moca-accent);
-  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.2);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
   background: var(--moca-surface);
+}
+
+.moca-field:focus-visible {
+  outline: 2px solid var(--moca-primary);
+  outline-offset: 2px;
 }
 
 .moca-label {

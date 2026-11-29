@@ -215,7 +215,7 @@ function AudioGuide({ text, speech, autoLines }) {
           "moca-btn-primary " +
           (speech.speaking ? "!bg-red-400 hover:!bg-red-500" : "!bg-blue-600 hover:!bg-blue-700")
         }
-        style={{ minHeight: 34, fontSize: "0.8125rem" }}
+        style={{ minHeight: 44, fontSize: "1rem" }}
         disabled={!speech.supported || !speech.vietnameseVoiceAvailable}
         aria-label="Phát hướng dẫn bằng giọng nói"
       >

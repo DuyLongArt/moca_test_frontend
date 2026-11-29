@@ -41,6 +41,11 @@
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
 }
 
+.stitch-input:focus-visible {
+  outline: 2px solid var(--stitch-primary);
+  outline-offset: 2px;
+}
+
 .stitch-glass-card {
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(12px);

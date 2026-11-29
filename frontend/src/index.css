@@ -68,6 +68,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  justify-content: safe center;
 }
 
 @media (prefers-reduced-motion: reduce) {

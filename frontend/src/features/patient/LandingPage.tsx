@@ -330,7 +330,7 @@ export function LandingPage() {
       {/* ── PHONE LOGIN SHEET ── */}
       {phoneOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-[var(--stitch-margin-mobile)]"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 px-[var(--stitch-margin-mobile)] py-6"
           onKeyDown={handleSheetKeyDown}
         >
           <button
@@ -346,7 +346,7 @@ export function LandingPage() {
             aria-modal="true"
             aria-labelledby="landing-sheet-title"
             onSubmit={(e) => { e.preventDefault(); handleContinue() }}
-            className="relative w-full max-w-lg rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-xl"
+            className="relative my-auto w-full max-w-lg shrink-0 rounded-3xl border border-outline-variant bg-surface-container-lowest p-6 shadow-xl"
           >
             <div className="mb-4 flex items-center justify-between">
               <h3 id="landing-sheet-title" className="text-xl font-bold text-on-surface">Định danh bệnh nhân</h3>
