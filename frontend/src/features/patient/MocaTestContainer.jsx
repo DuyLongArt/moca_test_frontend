@@ -95,7 +95,7 @@ function useSpeech(lang = "vi-VN") {
     let voices = [];
     try {
       voices = window.speechSynthesis.getVoices();
-    } catch (_) {
+    } catch {
       voices = [];
     }
     if (!voices.length) return; // not ready yet — will fire again via event
@@ -130,7 +130,7 @@ function useSpeech(lang = "vi-VN") {
     if (!supported) return;
     try {
       window.speechSynthesis.cancel();
-    } catch (_) {}
+    } catch {}
     setSpeaking(false);
   }, [supported]);
 
@@ -166,7 +166,7 @@ function useSpeech(lang = "vi-VN") {
           u.onerror = () => runItem(idx + 1);
           try {
             window.speechSynthesis.speak(u);
-          } catch (_) {
+          } catch {
             runItem(idx + 1);
           }
         };
@@ -215,7 +215,7 @@ function AudioGuide({ text, speech, autoLines }) {
         onClick={() => (speech.speaking ? speech.cancel() : speech.speak(lines))}
         className={
           "moca-btn-primary " +
-          (speech.speaking ? "!bg-red-400 hover:!bg-red-500" : "!bg-blue-600 hover:!bg-blue-700")
+          (speech.speaking ? "!bg-amber-700 hover:!bg-amber-800" : "!bg-primary hover:!bg-primary/90")
         }
         style={{ minHeight: 44, fontSize: "1rem" }}
         disabled={!speech.supported || !speech.vietnameseVoiceAvailable}
@@ -680,7 +680,7 @@ function useMockRecorder() {
     try {
       if (recorderRef.current && recorderRef.current.state !== "inactive")
         recorderRef.current.stop();
-    } catch (_) {}
+    } catch {}
     if (streamRef.current) streamRef.current.getTracks().forEach((t) => t.stop());
     setRecording(false);
   }, []);
@@ -688,7 +688,7 @@ function useMockRecorder() {
   const start = useCallback(async (onComplete) => {
     // LOGIC: stop any instruction being read aloud first, so the speaker's TTS
     // does not bleed into the microphone recording.
-    try { window.speechSynthesis?.cancel(); } catch (_) {}
+    try { window.speechSynthesis?.cancel(); } catch {}
     // Try a real recording; gracefully simulate if mic/API unavailable.
     try {
       if (!navigator.mediaDevices || !window.MediaRecorder) throw new Error("unsupported");
@@ -704,7 +704,7 @@ function useMockRecorder() {
       rec.start();
       recorderRef.current = rec;
       setRecording(true);
-    } catch (_) {
+    } catch {
       // Simulated fallback so the flow is fully testable without a mic.
       setRecording(true);
       recorderRef.current = null;
@@ -732,11 +732,11 @@ function useSentenceRecorder() {
     try {
       if (recorderRef.current && recorderRef.current.state !== "inactive")
         recorderRef.current.stop();
-    } catch (_) {}
+    } catch {}
   }, []);
 
   const start = useCallback(async (onComplete) => {
-    try { window.speechSynthesis?.cancel(); } catch (_) {}
+    try { window.speechSynthesis?.cancel(); } catch {}
     try {
       if (!navigator.mediaDevices || !window.MediaRecorder) throw new Error("unsupported");
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -764,7 +764,7 @@ function useSentenceRecorder() {
       rec.start();
       recorderRef.current = rec;
       setRecording(true);
-    } catch (_) {
+    } catch {
       setRecording(true);
       setTimeout(() => {
         setRecording(false);
@@ -806,7 +806,7 @@ function SentenceRecorder({ label, expectedSentence, value, onSaved }) {
       <div className="flex items-center justify-between gap-3 mb-3">
         <span className="text-lg font-semibold text-[var(--moca-text)]">{label}</span>
         {hasRecording(value) && !rec.recording && !rec.processing && (
-          <span className="inline-flex items-center gap-2 text-base font-medium text-[#15803d]">
+          <span className="inline-flex items-center gap-2 text-base font-medium text-primary">
             <CheckCircle2 size={20} /> Đã ghi
           </span>
         )}
@@ -817,7 +817,7 @@ function SentenceRecorder({ label, expectedSentence, value, onSaved }) {
           <Mic size={18} /> Bấm để ghi âm
         </button>
       ) : (
-        <button type="button" onClick={rec.stop} className="moca-btn-primary !bg-[#dc2626] hover:!bg-[#b91c1c] animate-pulse">
+        <button type="button" onClick={rec.stop} className="moca-btn-primary !bg-amber-700 hover:!bg-amber-800 animate-pulse">
             <Square size={20} /> {rec.processing ? "Đang nhận giọng…" : "Dừng ghi"}
         </button>
       )}
@@ -828,7 +828,7 @@ function SentenceRecorder({ label, expectedSentence, value, onSaved }) {
           <p className="text-base leading-relaxed text-[var(--moca-text)]">"{value.transcript}"</p>
           <p
             className={
-              "text-base font-semibold " + (value.score === 1 ? "text-[#15803d]" : "text-[#b45309]")
+              "text-base font-semibold " + (value.score === 1 ? "text-primary" : "text-amber-800")
             }
           >
             {value.score === 1 ? "✓ Khớp câu mẫu — 1 điểm" : "Chưa khớp đủ — 0 điểm (bác sĩ có thể xem lại)"}
@@ -870,9 +870,9 @@ function RecorderButton({ label, value, onSaved, onStart, compact = false, showP
   };
 
   const variantStyles = {
-    default: "bg-blue-600 text-white hover:bg-blue-700",
-    primary: "bg-blue-600 text-white hover:bg-blue-700",
-    secondary: "border-2 border-gray-300 bg-blue-500 text-gray-800 hover:bg-gray-50",
+    default: "bg-primary text-on-primary hover:bg-primary/90",
+    primary: "bg-primary text-on-primary hover:bg-primary/90",
+    secondary: "border-2 border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-primary/10",
   };
 
   const buttonClass = variantStyles[variant] || variantStyles.default;
@@ -884,7 +884,7 @@ function RecorderButton({ label, value, onSaved, onStart, compact = false, showP
           <button
             type="button"
             onClick={beginRecording}
-            className="min-h-[42px] min-w-[42px] rounded-2xl bg-red-600 !text-white hover:bg-red-700 p-3"
+            className="min-h-[42px] min-w-[42px] rounded-2xl bg-amber-700 !text-white hover:bg-amber-800 p-3"
             title={label}
             aria-label={label}
           >
@@ -894,7 +894,7 @@ function RecorderButton({ label, value, onSaved, onStart, compact = false, showP
           <button
             type="button"
             onClick={rec.stop}
-            className="min-h-[42px] min-w-[42px] rounded-2xl bg-red-700 !text-white hover:bg-red-800 animate-pulse p-3"
+            className="min-h-[42px] min-w-[42px] rounded-2xl bg-amber-800 !text-white hover:bg-amber-900 animate-pulse p-3"
             title="Dừng ghi"
             aria-label="Dừng ghi"
           >
@@ -905,7 +905,7 @@ function RecorderButton({ label, value, onSaved, onStart, compact = false, showP
           <button
             type="button"
             onClick={() => setPlaying(!playing)}
-            className="min-h-[42px] min-w-[42px] rounded-2xl bg-green-600 !text-white hover:bg-green-700 p-3"
+            className="min-h-[42px] min-w-[42px] rounded-2xl bg-primary !text-white hover:bg-primary/90 p-3"
             title="Nghe lại"
             aria-label="Nghe lại bản ghi"
           >
@@ -930,7 +930,7 @@ function RecorderButton({ label, value, onSaved, onStart, compact = false, showP
       <div className="flex items-center justify-between gap-3">
         <span className="text-xl font-bold text-gray-800">{label}</span>
         {value && (
-          <span className="inline-flex items-center gap-2 text-lg text-green-700 font-semibold">
+          <span className="inline-flex items-center gap-2 text-lg text-primary font-semibold">
             <CheckCircle2 size={22} /> Đã ghi
           </span>
         )}
@@ -948,7 +948,7 @@ function RecorderButton({ label, value, onSaved, onStart, compact = false, showP
           <button
             type="button"
             onClick={rec.stop}
-            className="min-h-[60px] flex-1 inline-flex items-center justify-center gap-3 rounded-2xl bg-red-600 px-6 py-4 text-white text-xl font-bold hover:bg-red-700 animate-pulse"
+            className="min-h-[60px] flex-1 inline-flex items-center justify-center gap-3 rounded-2xl bg-amber-700 px-6 py-4 text-on-primary text-xl font-bold hover:bg-amber-800 animate-pulse"
           >
             <Square size={26} /> Dừng ghi
           </button>
@@ -958,7 +958,7 @@ function RecorderButton({ label, value, onSaved, onStart, compact = false, showP
             <button
               type="button"
               onClick={() => setPlaying(!playing)}
-              className="min-h-[60px] flex-1 inline-flex items-center justify-center gap-3 rounded-2xl border-2 border-green-600 bg-green-50 px-6 py-4 text-green-800 text-xl font-bold hover:bg-green-100"
+              className="min-h-[60px] flex-1 inline-flex items-center justify-center gap-3 rounded-2xl border-2 border-primary bg-primary/10 px-6 py-4 text-primary text-xl font-bold hover:bg-primary/20"
             >
               <Play size={26} /> Nghe lại
             </button>
@@ -1014,7 +1014,7 @@ function Section3Memory({ set, speech, answers, setAnswer, onNext, onBack, markS
         <button
           type="button"
           onClick={playWords}
-          className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-3 text-white font-bold hover:bg-blue-700"
+          className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 text-on-primary font-bold hover:bg-primary/90"
         >
           <Play size={20} /> Nghe 5 từ
         </button>
@@ -1026,7 +1026,7 @@ function Section3Memory({ set, speech, answers, setAnswer, onNext, onBack, markS
               className={
                 "rounded-2xl py-5 text-center font-bold text-xl border-2 transition-colors " +
                 (revealed >= idx
-                  ? "bg-blue-50 border-blue-300 text-blue-900"
+                  ? "bg-primary/10 border-primary/40 text-primary"
                   : "bg-gray-50 border-gray-200 text-gray-300")
               }
             >
@@ -1129,7 +1129,7 @@ function LetterAVigilance({ onComplete }) {
         <div
           className={`h-36 w-36 rounded-3xl flex items-center justify-center text-7xl font-bold transition-all ${
             flashA
-              ? "bg-green-500 text-white scale-110"
+              ? "bg-primary text-on-primary scale-110"
               : "bg-gray-900 text-white"
           }`}
         >
@@ -1138,7 +1138,7 @@ function LetterAVigilance({ onComplete }) {
         {phase === "idle" && (
           <button
             onClick={start}
-            className="w-full min-h-[64px] rounded-2xl bg-blue-600 px-6 py-5 text-white text-2xl font-bold hover:bg-blue-700"
+            className="w-full min-h-[64px] rounded-2xl bg-primary px-6 py-5 text-on-primary text-2xl font-bold hover:bg-primary/90"
           >
             Bắt đầu
           </button>
@@ -1150,13 +1150,13 @@ function LetterAVigilance({ onComplete }) {
               e.preventDefault();
               registerPress();
             }}
-            className="w-full min-h-[56px] rounded-2xl bg-blue-600 px-4 py-4 text-white font-bold hover:bg-blue-700 select-none active:scale-[0.98]"
+            className="w-full min-h-[56px] rounded-2xl bg-primary px-4 py-4 text-on-primary font-bold hover:bg-primary/90 select-none active:scale-[0.98]"
           >
             BẤM khi thấy chữ A
           </button>
         )}
         {phase === "done" && (
-          <span className="inline-flex items-center gap-2 text-xl text-green-700 font-bold">
+          <span className="inline-flex items-center gap-2 text-xl text-primary font-bold">
             <CheckCircle2 size={26} /> Xong
           </span>
         )}
@@ -1222,7 +1222,7 @@ function Section4Attention({ speech, answers, setAnswer, onNext, onBack, enterFr
                   <button
                     type="button"
                     onClick={() => speech.speak(ATTENTION.digitsForward.join(" ... "))}
-                    className="inline-flex items-center gap-1 text-blue-600 font-medium text-xs"
+                    className="inline-flex items-center gap-1 text-primary font-medium text-xs"
                   >
                     <Volume2 size={14} /> Nghe dãy số
                   </button>
@@ -1243,7 +1243,7 @@ function Section4Attention({ speech, answers, setAnswer, onNext, onBack, enterFr
                   <button
                     type="button"
                     onClick={() => speech.speak(ATTENTION.digitsBackwardRead.join(" ... "))}
-                    className="inline-flex items-center gap-1 text-blue-600 font-medium text-xs"
+                    className="inline-flex items-center gap-1 text-primary font-medium text-xs"
                   >
                     <Volume2 size={14} /> Nghe dãy số
                   </button>
@@ -1283,7 +1283,7 @@ function Section4Attention({ speech, answers, setAnswer, onNext, onBack, enterFr
                   value={val}
                   inputMode="numeric"
                   onChange={(e) => setSerial(i, e.target.value)}
-                  className="rounded-xl border-2 border-gray-200 py-3 text-center text-xl font-bold focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                  className="rounded-xl border-2 border-gray-200 py-3 text-center text-xl font-bold focus:border-primary focus:ring-4 focus:ring-primary/20 focus:outline-none"
                   placeholder={i === 0 ? "−7" : ""}
                   aria-label={`Số thứ ${i + 1} sau khi trừ 7`}
                 />
@@ -1418,12 +1418,12 @@ function Section6Fluency({ set, speech, answers, setAnswer, onNext, onBack }) {
             <span className="text-3xl font-bold tabular-nums">{fmtMMSS(seconds)}</span>
           </div>
           {!running && !finished && (
-            <button onClick={start} className="rounded-xl bg-blue-600 px-4 py-2 text-white font-bold hover:bg-blue-700" style={{ fontSize: "0.875rem" }}>
+            <button onClick={start} className="rounded-xl bg-primary px-4 py-2 text-on-primary font-bold hover:bg-primary/90" style={{ fontSize: "0.875rem" }}>
               Bắt đầu
             </button>
           )}
           {(running || finished) && (
-            <span className="text-lg font-bold text-blue-700">{validWords} từ hợp lệ</span>
+            <span className="text-lg font-bold text-primary">{validWords} từ hợp lệ</span>
           )}
         </div>
         <textarea
@@ -1433,10 +1433,10 @@ function Section6Fluency({ set, speech, answers, setAnswer, onNext, onBack }) {
           rows={4}
           placeholder={running ? `Ví dụ: ${letter}an, ${letter}úa, ...` : "Nhấn Bắt đầu để mở khung nhập"}
           aria-label={`Danh sách từ bắt đầu bằng chữ ${letter}`}
-          className="w-full rounded-2xl border-2 border-gray-200 px-4 py-4 text-lg focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none disabled:bg-gray-50"
+          className="w-full rounded-2xl border-2 border-gray-200 px-4 py-4 text-lg focus:border-primary focus:ring-4 focus:ring-primary/20 focus:outline-none disabled:bg-gray-50"
         />
         {finished && (
-          <p className={"mt-3 font-semibold " + (validWords >= threshold ? "text-green-700" : "text-gray-600")}>
+          <p className={"mt-3 font-semibold " + (validWords >= threshold ? "text-primary" : "text-gray-600")}>
             {validWords >= threshold
               ? `Đạt yêu cầu (≥ ${threshold} từ) → 1 điểm.`
               : `Chưa đạt ${threshold} từ → 0 điểm.`}
@@ -1551,17 +1551,17 @@ function Section8Recall({ set, speech, answers, setAnswer, onNext, onBack, secti
     return (
       <div className="max-w-2xl mx-auto px-4 py-10">
         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 text-center">
-          <div className="mx-auto mb-5 h-16 w-16 rounded-full bg-blue-50 flex items-center justify-center">
-            <Lock size={30} className="text-blue-600" />
+          <div className="mx-auto mb-5 h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center">
+            <Lock size={30} className="text-primary" />
           </div>
           <h1 className="text-2xl font-bold text-gray-900 mb-2">Vui lòng chờ trong giây lát</h1>
           <p className="text-gray-600 mb-6">
             Cần chờ đủ 5 phút sau phần ghi nhớ trước khi làm phần nhớ lại. Màn hình sẽ tự mở khóa.
           </p>
-          <div className="text-6xl font-bold tabular-nums text-blue-700">{fmtMMSS(remaining)}</div>
+          <div className="text-6xl font-bold tabular-nums text-primary">{fmtMMSS(remaining)}</div>
           <div className="mt-6 h-3 w-full rounded-full bg-gray-200 overflow-hidden">
             <div
-              className="h-full bg-blue-600 transition-[width] duration-1000"
+              className="h-full bg-primary transition-[width] duration-1000"
               style={{
                 width: `${Math.min(100, Math.max(0, (elapsed / DELAY_LOCK_SECONDS) * 100))}%`,
               }}
@@ -1669,7 +1669,7 @@ function Section9Orientation({ speech, answers, setAnswer, onNext, onBack }) {
                   className={
                     "rounded-xl py-3 font-semibold border-2 " +
                     (v.day === d
-                      ? "bg-blue-600 text-white border-blue-600"
+                      ? "bg-primary text-on-primary border-primary"
                       : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50")
                   }
                 >
@@ -1826,18 +1826,18 @@ function ResultsSummary({ set, answers, profile, onRestart, submitStatus, submit
     [set, answers, profile.education_years]
   );
   const toneMap = {
-    green: "bg-[#f0fdf4] text-[#166534]",
-    amber: "bg-[#fffbeb] text-[#92400e]",
-    red: "bg-[#fef2f2] text-[#991b1b]",
+    green: "bg-primary/10 text-primary",
+    amber: "bg-amber-100 text-amber-900",
+    red: "bg-amber-200 text-amber-950",
   };
 
   return (
     <div className="moca-shell py-8 pb-12">
       <div className="moca-card">
         {submitStatus === "success" && (
-          <div className="mb-6 rounded-2xl bg-[#fefce8] border border-[#fde047] px-5 py-4 text-center">
-            <p className="text-xl font-bold text-[#a16207]">Cảm ơn bạn đã tham gia bài kiểm tra!</p>
-            <p className="mt-1 text-base text-[#ca8a04]">
+          <div className="mb-6 rounded-2xl bg-amber-50 border border-amber-300 px-5 py-4 text-center">
+            <p className="text-xl font-bold text-amber-900">Cảm ơn bạn đã tham gia bài kiểm tra!</p>
+            <p className="mt-1 text-base text-amber-800">
               Bài làm đã được gửi — bác sĩ sẽ duyệt và thông báo kết quả chính thức.
             </p>
           </div>
@@ -1866,7 +1866,7 @@ function ResultsSummary({ set, answers, profile, onRestart, submitStatus, submit
               <span className="text-base text-[var(--moca-text)]">{r.label}</span>
               <span className="shrink-0">
                 {r.status === "review" ? (
-                  <span className="inline-flex items-center gap-1 text-sm font-medium text-[#b45309]">
+                  <span className="inline-flex items-center gap-1 text-sm font-medium text-amber-800">
                     <AlertCircle size={16} /> Chờ bác sĩ
                   </span>
                 ) : (
@@ -1886,11 +1886,11 @@ function ResultsSummary({ set, answers, profile, onRestart, submitStatus, submit
           {submitStatus === "success" && "Bài làm đã gửi · chờ bác sĩ duyệt."}
           {submitStatus === "error" && (
             <span className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <span role="alert" className="text-[#b91c1c]">{submitError}</span>
+              <span role="alert" className="text-amber-800">{submitError}</span>
               <button
                 type="button"
                 onClick={onRetrySubmit}
-                className="shrink-0 rounded-xl border-2 border-[var(--moca-primary)] px-4 py-2 font-semibold text-[var(--moca-primary)] hover:bg-blue-50"
+                className="shrink-0 rounded-xl border-2 border-primary px-4 py-2 font-semibold text-primary hover:bg-primary/10"
               >
                 Gửi lại
               </button>
@@ -1917,7 +1917,7 @@ function StartScreen({ profile, setProfile, onStart, onHome }) {
         <button
           type="button"
           onClick={onHome}
-          className="mb-4 flex items-center gap-1 text-sm font-medium text-[var(--moca-primary)] hover:underline"
+          className="mb-4 flex items-center gap-1 text-sm font-medium text-primary hover:underline"
         >
           <ArrowLeft size={16} />
           Trang chủ
@@ -2096,7 +2096,7 @@ export default function MocaTestContainer() {
           <button
             type="button"
             onClick={() => { if (confirm('Thoát bài kiểm tra? Dữ liệu sẽ không được lưu.')) navigate('/patient'); }}
-            className="mb-3 flex items-center gap-1 text-sm font-medium text-[var(--moca-muted)] hover:text-[var(--moca-primary)]"
+            className="mb-3 flex items-center gap-1 text-sm font-medium text-[var(--moca-muted)] hover:text-primary"
           >
             <ArrowLeft size={16} />
             Thoát
@@ -2122,7 +2122,7 @@ export default function MocaTestContainer() {
           <button
             type="button"
             onClick={() => navigate('/patient')}
-            className="mb-3 flex items-center gap-1 text-sm font-medium text-[var(--moca-primary)] hover:underline"
+            className="mb-3 flex items-center gap-1 text-sm font-medium text-primary hover:underline"
           >
             <ArrowLeft size={16} />
             Trang chủ

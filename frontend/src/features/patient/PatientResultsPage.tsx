@@ -7,12 +7,25 @@ import { useAuthStore } from '../../stores/authStore'
 import { formatDateVi } from '../../shared/utils/format'
 import { usePatientSessions } from './usePatientQueries'
 import { PatientResultsSummary } from './PatientResultsSummary'
+import type { SessionStatus } from '../../shared/types/session'
 
 const FILTERS: { id: ResultsFilter; label: string }[] = [
   { id: 'all', label: 'Tất cả' },
   { id: 'pending', label: 'Chờ duyệt' },
   { id: 'final', label: 'Đã duyệt' },
 ]
+
+const STATUS_LABELS: Record<SessionStatus, string> = {
+  IN_PROGRESS: 'Đang làm',
+  PENDING_REVIEW: 'Chờ duyệt',
+  FINALIZED: 'Đã duyệt',
+}
+
+const STATUS_STYLES: Record<SessionStatus, string> = {
+  IN_PROGRESS: 'bg-surface-container text-on-surface-variant',
+  PENDING_REVIEW: 'bg-amber-100 text-amber-900',
+  FINALIZED: 'bg-primary/10 text-primary',
+}
 
 export function PatientResultsPage() {
   const { data = [], isLoading, error } = usePatientSessions()
@@ -73,7 +86,11 @@ export function PatientResultsPage() {
         {activeSession && (
           <>
             {filtered.length > 1 && (
-              <div className="mb-3 flex shrink-0 gap-2 overflow-x-auto pb-1">
+              <div
+                role="group"
+                aria-label="Chọn phiên làm bài"
+                className="mb-3 flex shrink-0 gap-2 overflow-x-auto pb-1"
+              >
                 {filtered.map((s) => (
                   <button
                     key={s.id}
@@ -90,6 +107,11 @@ export function PatientResultsPage() {
                     <span className="font-medium">{formatDateVi(s.submittedAt)}</span>
                     <span className="ml-2 opacity-70">
                       {s.finalScore ?? s.provisionalScore ?? '—'}/30
+                    </span>
+                    <span
+                      className={`ml-2 rounded-full px-1.5 py-0.5 text-xs font-semibold ${STATUS_STYLES[s.status]}`}
+                    >
+                      {STATUS_LABELS[s.status]}
                     </span>
                   </button>
                 ))}

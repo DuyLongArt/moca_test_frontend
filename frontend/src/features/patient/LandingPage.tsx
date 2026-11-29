@@ -186,7 +186,7 @@ export function LandingPage() {
     <div className="app-shell elderly-layout bg-background text-on-background">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-900"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-xl focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-surface focus:outline-2 focus:outline-offset-2 focus:outline-primary"
       >
         Đi đến nội dung chính
       </a>
@@ -264,7 +264,7 @@ export function LandingPage() {
             <button
               type="button"
               onClick={goDoctor}
-              className="flex h-14 min-h-12 items-center justify-center rounded-xl border-2 border-primary text-base font-bold text-primary transition active:scale-[0.98]"
+              className="hidden h-14 min-h-12 items-center justify-center rounded-xl border-2 border-primary text-base font-bold text-primary transition active:scale-[0.98] md:flex"
             >
               Bác sĩ
             </button>
