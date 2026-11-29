@@ -31,7 +31,8 @@ export function PatientResultsSummary({
     // which makes the whole PDF look soft. Disable it for the capture.
     const noBackdrop = document.createElement('style')
     noBackdrop.textContent =
-      '* { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }'
+      '* { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }' +
+      ' [data-pdf-exclude] { display: none !important; }'
     document.head.appendChild(noBackdrop)
 
     try {
@@ -144,7 +145,7 @@ export function PatientResultsSummary({
 
       {/* Actions */}
       {!isPending && (
-        <section>
+        <section data-pdf-exclude>
           <button
             type="button"
             onClick={handleExportPdf}

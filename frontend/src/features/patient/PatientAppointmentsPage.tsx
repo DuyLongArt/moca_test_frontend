@@ -3,6 +3,12 @@ import { QueryState } from '../../shared/components/QueryState'
 import { appointmentStatusVi, formatDateTimeVi } from '../../shared/utils/format'
 import { usePatientAppointments } from './usePatientQueries'
 
+const statusClass = {
+  SCHEDULED: 'bg-primary-fixed text-on-primary-fixed-variant',
+  COMPLETED: 'bg-secondary-container text-on-secondary-container',
+  CANCELLED: 'bg-surface-container text-outline line-through',
+}
+
 export function PatientAppointmentsPage() {
   const { data = [], isLoading, error } = usePatientAppointments()
 
@@ -30,7 +36,9 @@ export function PatientAppointmentsPage() {
                   {formatDateTimeVi(a.scheduledAt)}
                 </p>
               </div>
-              <span className="shrink-0 rounded-full bg-primary-fixed px-2 py-0.5 text-[10px] font-semibold text-on-primary-fixed-variant">
+              <span
+                className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusClass[a.status]}`}
+              >
                 {appointmentStatusVi(a.status)}
               </span>
             </div>
