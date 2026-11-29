@@ -241,11 +241,3 @@ export function SectionPatientEvidence({
       return null
   }
 }
-
-export function canvasInlineSrc(rawAnswers: RawAnswers | undefined, key: string): string | null {
-  const value = rawAnswers?.[key]
-  if (typeof value === 'string' && value.startsWith('data:image')) {
-    return value
-  }
-  return null
-}

@@ -35,22 +35,22 @@ export function AppShell({
       >
         Đi đến nội dung chính
       </a>
-      <header className="shrink-0 border-b border-white/50 bg-white/60 backdrop-blur-lg">
+      <header className="shrink-0 border-b border-outline-variant/40 bg-surface/80 backdrop-blur-lg">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-blue-600">
+            <p className="text-xs font-semibold uppercase tracking-wide text-primary">
               MoCA Việt
             </p>
-            <h1 className="text-lg font-bold text-slate-900 md:text-xl">{title}</h1>
+            <h1 className="text-lg font-bold text-on-surface md:text-xl">{title}</h1>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden text-sm text-slate-600 sm:inline">
+            <span className="hidden text-sm text-on-surface-variant sm:inline">
               {user?.fullName}
             </span>
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-2 rounded-2xl border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm font-medium text-on-surface-variant hover:bg-surface-container"
             >
               <LogOut size={16} />
               Đăng xuất
@@ -71,8 +71,8 @@ export function AppShell({
                   [
                     'whitespace-nowrap rounded-xl px-3 py-1.5 text-sm font-medium transition-colors',
                     isActive
-                      ? 'bg-white text-blue-700 shadow-sm'
-                      : 'bg-white/70 text-slate-700 hover:bg-white',
+                      ? 'bg-primary/10 text-primary'
+                      : 'text-on-surface-variant hover:bg-surface-container',
                   ].join(' ')
                 }
               >
