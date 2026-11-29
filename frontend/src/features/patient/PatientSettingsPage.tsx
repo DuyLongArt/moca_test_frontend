@@ -32,10 +32,15 @@ export function PatientSettingsPage() {
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
   const savedRef = useRef<HTMLParagraphElement>(null)
+  const fullNameRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (saved) savedRef.current?.focus({ preventScroll: true })
   }, [saved])
+
+  useEffect(() => {
+    if (editing) fullNameRef.current?.focus({ preventScroll: true })
+  }, [editing])
 
   const initials = user?.fullName
     ?.split(' ')
@@ -120,6 +125,7 @@ export function PatientSettingsPage() {
               </label>
               <input
                 id="fullName"
+                ref={fullNameRef}
                 className={inputClass}
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}

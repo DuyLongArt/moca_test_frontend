@@ -1224,7 +1224,7 @@ function Section4Attention({ speech, answers, setAnswer, onNext, onBack, enterFr
                   <button
                     type="button"
                     onClick={() => speech.speak(ATTENTION.digitsForward.join(" ... "))}
-                    className="inline-flex items-center gap-1 text-primary font-medium text-xs"
+                    className="inline-flex min-h-[44px] items-center gap-1 px-2 text-primary font-medium text-xs"
                   >
                     <Volume2 size={14} /> Nghe dãy số
                   </button>
@@ -1245,7 +1245,7 @@ function Section4Attention({ speech, answers, setAnswer, onNext, onBack, enterFr
                   <button
                     type="button"
                     onClick={() => speech.speak(ATTENTION.digitsBackwardRead.join(" ... "))}
-                    className="inline-flex items-center gap-1 text-primary font-medium text-xs"
+                    className="inline-flex min-h-[44px] items-center gap-1 px-2 text-primary font-medium text-xs"
                   >
                     <Volume2 size={14} /> Nghe dãy số
                   </button>
@@ -1529,6 +1529,7 @@ function Section7Abstraction({ set, speech, answers, setAnswer, onNext, onBack }
    ========================================================================== */
 function Section8Recall({ set, speech, answers, setAnswer, onNext, onBack, section3EndTime }) {
   const [now, setNow] = useState(Date.now());
+  const lockHeadingRef = useRef(null);
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
@@ -1537,6 +1538,9 @@ function Section8Recall({ set, speech, answers, setAnswer, onNext, onBack, secti
   const elapsed = section3EndTime ? Math.floor((now - section3EndTime) / 1000) : DELAY_LOCK_SECONDS;
   const remaining = DELAY_LOCK_SECONDS - elapsed;
   const locked = section3EndTime != null && remaining > 0;
+  useEffect(() => {
+    if (locked) lockHeadingRef.current?.focus({ preventScroll: true });
+  }, [locked]);
 
   const inputs = answers.section_8_inputs || {};
   const words = set.memory_words;
@@ -1556,12 +1560,26 @@ function Section8Recall({ set, speech, answers, setAnswer, onNext, onBack, secti
           <div className="mx-auto mb-5 h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center">
             <Lock size={30} className="text-primary" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Vui lòng chờ trong giây lát</h1>
+          <h1
+            ref={lockHeadingRef}
+            tabIndex={-1}
+            className="text-2xl font-bold text-gray-900 mb-2"
+          >
+            Vui lòng chờ trong giây lát
+          </h1>
           <p className="text-gray-600 mb-6">
             Cần chờ đủ 5 phút sau phần ghi nhớ trước khi làm phần nhớ lại. Màn hình sẽ tự mở khóa.
           </p>
           <div className="text-6xl font-bold tabular-nums text-primary">{fmtMMSS(remaining)}</div>
-          <div className="mt-6 h-3 w-full rounded-full bg-gray-200 overflow-hidden">
+          <div
+            role="progressbar"
+            aria-label="Thời gian chờ"
+            aria-valuemin={0}
+            aria-valuemax={DELAY_LOCK_SECONDS}
+            aria-valuenow={Math.min(DELAY_LOCK_SECONDS, Math.max(0, elapsed))}
+            aria-valuetext={`Còn ${Math.ceil(remaining / 60)} phút`}
+            className="mt-6 h-3 w-full rounded-full bg-gray-200 overflow-hidden"
+          >
             <div
               className="h-full bg-primary transition-[width] duration-1000"
               style={{

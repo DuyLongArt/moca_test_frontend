@@ -47,7 +47,11 @@ export function PatientResultsPage() {
 
   return (
     <MocaPatientLayout title="Kết quả">
-      <div className="sticky top-0 z-10 -mx-1 mb-3 flex shrink-0 flex-wrap gap-2 bg-surface py-1">
+      <div
+        role="group"
+        aria-label="Lọc kết quả"
+        className="sticky top-0 z-10 -mx-1 mb-3 flex shrink-0 flex-wrap gap-2 bg-surface py-1"
+      >
         {FILTERS.map((f) => (
           <button
             key={f.id}
