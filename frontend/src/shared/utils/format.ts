@@ -1,3 +1,5 @@
+import type { AppointmentStatus } from '../types/session'
+
 export function formatDateVi(iso: string): string {
   return new Date(iso).toLocaleDateString('vi-VN', {
     day: '2-digit',
@@ -11,9 +13,7 @@ export function formatDateTimeVi(iso: string): string {
   return `${d.toLocaleDateString('vi-VN')} · ${d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`
 }
 
-export function appointmentStatusVi(
-  status: 'SCHEDULED' | 'COMPLETED' | 'CANCELLED',
-): string {
+export function appointmentStatusVi(status: AppointmentStatus): string {
   const map = {
     SCHEDULED: 'Sắp tới',
     COMPLETED: 'Đã khám',

@@ -10,11 +10,13 @@ export type TestSessionSummary = {
   classification: string | null
 }
 
+export type AppointmentStatus = 'SCHEDULED' | 'COMPLETED' | 'CANCELLED'
+
 export type Appointment = {
   id: string
   doctorName: string
   scheduledAt: string
-  status: 'SCHEDULED' | 'COMPLETED' | 'CANCELLED'
+  status: AppointmentStatus
 }
 
 export type DoctorOption = {

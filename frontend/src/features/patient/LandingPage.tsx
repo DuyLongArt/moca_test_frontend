@@ -295,7 +295,7 @@ export function LandingPage() {
         <button
           type="button"
           onClick={scrollToTop}
-          className="flex flex-col items-center justify-center rounded-xl bg-primary/10 px-4 py-1.5 text-primary"
+          className="flex flex-col items-center justify-center rounded-xl bg-primary/10 px-4 py-1.5 text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <Home size={22} />
           <span className="text-xs font-medium">Trang chủ</span>
@@ -303,7 +303,7 @@ export function LandingPage() {
         <button
           type="button"
           onClick={goDoctor}
-          className="flex flex-col items-center justify-center rounded-xl px-4 py-1.5 text-on-surface-variant"
+          className="flex flex-col items-center justify-center rounded-xl px-4 py-1.5 text-on-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <Stethoscope size={22} />
           <span className="text-xs">Bác sĩ</span>
@@ -311,7 +311,7 @@ export function LandingPage() {
         <button
           type="button"
           onClick={goReports}
-          className="flex flex-col items-center justify-center rounded-xl px-4 py-1.5 text-on-surface-variant"
+          className="flex flex-col items-center justify-center rounded-xl px-4 py-1.5 text-on-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <BarChart3 size={22} />
           <span className="text-xs">Kết quả</span>
@@ -319,7 +319,7 @@ export function LandingPage() {
         <button
           type="button"
           onClick={goProfile}
-          className="flex flex-col items-center justify-center rounded-xl px-4 py-1.5 text-on-surface-variant"
+          className="flex flex-col items-center justify-center rounded-xl px-4 py-1.5 text-on-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <UserRound size={22} />
           <span className="text-xs">Hồ sơ</span>

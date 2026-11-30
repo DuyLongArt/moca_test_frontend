@@ -1679,8 +1679,8 @@ function Section9Orientation({ speech, answers, setAnswer, onNext, onBack }) {
       >
         <div className="space-y-4">
           <div>
-            <label className="block text-base font-semibold text-gray-700 mb-2">Hôm nay là thứ mấy?</label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <p id="orientation-day-label" className="block text-base font-semibold text-gray-700 mb-2">Hôm nay là thứ mấy?</p>
+            <div role="group" aria-labelledby="orientation-day-label" className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {days.map((d) => (
                 <button
                   key={d}
