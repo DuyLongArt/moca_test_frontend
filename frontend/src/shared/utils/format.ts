@@ -1,16 +1,26 @@
 import type { AppointmentStatus } from '../types/session'
 
+function parseDate(iso: string): Date | null {
+  const date = new Date(iso)
+  return Number.isNaN(date.getTime()) ? null : date
+}
+
 export function formatDateVi(iso: string): string {
-  return new Date(iso).toLocaleDateString('vi-VN', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  })
+  const date = parseDate(iso)
+  return date
+    ? date.toLocaleDateString('vi-VN', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      })
+    : '—'
 }
 
 export function formatDateTimeVi(iso: string): string {
-  const d = new Date(iso)
-  return `${d.toLocaleDateString('vi-VN')} · ${d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`
+  const date = parseDate(iso)
+  return date
+    ? `${date.toLocaleDateString('vi-VN')} · ${date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`
+    : '—'
 }
 
 export function appointmentStatusVi(status: AppointmentStatus): string {

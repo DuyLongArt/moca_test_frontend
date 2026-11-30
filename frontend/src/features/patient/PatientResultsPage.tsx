@@ -68,7 +68,7 @@ export function PatientResultsPage() {
               setSelectedId(null)
             }}
             className={[
-              'rounded-full px-3 py-1 text-sm font-medium transition',
+              'rounded-full px-3 py-1 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
               filter === f.id
                 ? 'bg-primary text-on-primary'
                 : 'border border-outline-variant bg-surface-container-lowest text-on-surface-variant',
@@ -113,7 +113,7 @@ export function PatientResultsPage() {
                       aria-pressed={s.id === activeSession.id}
                       onClick={() => setSelectedId(s.id)}
                       className={[
-                        'shrink-0 rounded-lg border px-3 py-1.5 text-left text-sm transition',
+                        'shrink-0 rounded-lg border px-3 py-1.5 text-left text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
                         s.id === activeSession.id
                           ? 'border-primary bg-primary-fixed text-on-primary-fixed-variant'
                           : 'border-outline-variant bg-surface-container-lowest hover:border-primary/40',

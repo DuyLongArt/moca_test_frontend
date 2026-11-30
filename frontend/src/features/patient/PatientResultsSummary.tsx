@@ -141,7 +141,9 @@ export function PatientResultsSummary({
             </div>
             <div>
               <p className="text-outline">Ngày làm bài</p>
-              <p className="font-semibold">{formatDateVi(session.submittedAt)}</p>
+              <p className="font-semibold">
+                <time dateTime={session.submittedAt}>{formatDateVi(session.submittedAt)}</time>
+              </p>
             </div>
             <div>
               <p className="text-outline">Mã đề</p>
