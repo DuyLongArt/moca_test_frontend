@@ -97,38 +97,43 @@ export function PatientResultsPage() {
         {activeSession && (
           <>
             {filtered.length > 1 && (
-              <div
-                role="group"
-                aria-label="Chọn phiên làm bài"
-                className="mb-3 flex shrink-0 gap-2 overflow-x-auto pb-1"
-              >
-                {filtered.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    aria-pressed={s.id === activeSession.id}
-                    onClick={() => setSelectedId(s.id)}
-                    className={[
-                      'shrink-0 rounded-lg border px-3 py-1.5 text-left text-xs transition',
-                      s.id === activeSession.id
-                        ? 'border-primary bg-primary-fixed text-on-primary-fixed-variant'
-                        : 'border-outline-variant bg-surface-container-lowest hover:border-primary/40',
-                    ].join(' ')}
-                  >
-                    <time className="font-medium" dateTime={s.submittedAt}>
-                      {formatDateVi(s.submittedAt)}
-                    </time>
-                    <span className="ml-2 opacity-70">
-                      {s.finalScore ?? s.provisionalScore ?? '—'}/30
-                    </span>
-                    <span
-                      className={`ml-2 rounded-full px-1.5 py-0.5 text-xs font-semibold ${STATUS_STYLES[s.status]}`}
+              <>
+                <p className="mb-2 text-sm text-on-surface-variant">
+                  Chạm ngày để xem từng bài · vuốt để xem thêm.
+                </p>
+                <div
+                  role="group"
+                  aria-label="Chọn phiên làm bài"
+                  className="mb-3 flex shrink-0 gap-2 overflow-x-auto pb-1"
+                >
+                  {filtered.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      aria-pressed={s.id === activeSession.id}
+                      onClick={() => setSelectedId(s.id)}
+                      className={[
+                        'shrink-0 rounded-lg border px-3 py-1.5 text-left text-sm transition',
+                        s.id === activeSession.id
+                          ? 'border-primary bg-primary-fixed text-on-primary-fixed-variant'
+                          : 'border-outline-variant bg-surface-container-lowest hover:border-primary/40',
+                      ].join(' ')}
                     >
-                      {STATUS_LABELS[s.status]}
-                    </span>
-                  </button>
-                ))}
-              </div>
+                      <time className="font-medium" dateTime={s.submittedAt}>
+                        {formatDateVi(s.submittedAt)}
+                      </time>
+                      <span className="ml-2 opacity-70">
+                        {s.finalScore ?? s.provisionalScore ?? '—'}/30
+                      </span>
+                      <span
+                        className={`ml-2 rounded-full px-1.5 py-0.5 text-xs font-semibold ${STATUS_STYLES[s.status]}`}
+                      >
+                        {STATUS_LABELS[s.status]}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </>
             )}
             <PatientResultsSummary
               key={activeSession.id}

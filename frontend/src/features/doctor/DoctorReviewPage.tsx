@@ -343,6 +343,10 @@ export function DoctorReviewPage() {
   )
   const educationBonus = session.educationBonus ?? 0
   const autoScore = session.provisionalScore ?? 0
+  const hasManualAiOverrides = sectionsToReview.some((section) => {
+    const value = scores[section.sectionKey]
+    return section.autoScore != null && value != null && value !== section.autoScore
+  })
   const doctorSectionTotal = sectionsToReview.reduce(
     (sum, s) => sum + (scores[s.sectionKey] ?? s.autoScore ?? 0),
     0,
@@ -448,8 +452,13 @@ export function DoctorReviewPage() {
 
       {!isFinalized && sectionsToReview.length > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-outline-variant bg-surface/95 px-4 py-3 backdrop-blur lg:static lg:mt-6 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
-          <div className="mx-auto flex max-w-5xl flex-wrap gap-3">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3">
             {/* Amber = copy AI into doctor fields; blue = commit doctor scores */}
+            {hasManualAiOverrides && (
+              <p className="w-full text-xs font-medium text-amber-800">
+                Chấp nhận gợi ý AI sẽ ghi đè điểm bác sĩ đã chỉnh.
+              </p>
+            )}
             <button
               type="button"
               onClick={handleAcceptAi}

@@ -86,7 +86,7 @@ export function PatientResultsSummary({
       <section className="grid grid-cols-1 gap-3 md:grid-cols-3">
         <div className="stitch-glass-card relative overflow-hidden rounded-xl p-4 md:col-span-2">
           <p className="text-xs font-medium uppercase tracking-wider text-on-surface-variant">
-            Tổng điểm
+            {isPending ? 'Điểm tạm' : 'Tổng điểm'}
           </p>
           <div className="mt-0.5 flex items-baseline gap-1">
             <span className="text-5xl font-bold leading-none text-primary">
