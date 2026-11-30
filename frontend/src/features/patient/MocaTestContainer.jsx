@@ -317,7 +317,7 @@ function clearDrawingStrokeStore() {
   drawingStrokeStore.clear();
 }
 
-function DrawingCanvas({ storageKey, width = 560, height = 360, backgroundDraw, onStrokesChange }) {
+function DrawingCanvas({ storageKey, width = 560, height = 360, backgroundDraw, onStrokesChange, label = 'Khung vẽ' }) {
   const canvasRef = useRef(null);
   const ctxRef = useRef(null);
   const strokesRef = useRef(cloneStrokes(storageKey ? drawingStrokeStore.get(storageKey) : null));
@@ -427,6 +427,7 @@ function DrawingCanvas({ storageKey, width = 560, height = 360, backgroundDraw, 
           ref={canvasRef}
           width={width}
           height={height}
+          aria-label={label}
           className="w-full touch-none block cursor-crosshair"
           style={{ aspectRatio: `${width} / ${height}` }}
           onMouseDown={start}
@@ -436,7 +437,9 @@ function DrawingCanvas({ storageKey, width = 560, height = 360, backgroundDraw, 
           onTouchStart={start}
           onTouchMove={move}
           onTouchEnd={end}
-        />
+        >
+          {label}
+        </canvas>
       </div>
       <div className="flex flex-col sm:flex-row gap-3 mt-4">
         <button
@@ -574,6 +577,7 @@ function Section1Visuospatial({ speech, setAnswer, onNext, onBack, enterFromBack
               storageKey={current.key}
               width={420}
               height={360}
+              label={current.title}
               onStrokesChange={(s) => setAnswer(current.key, s.dataUrl)}
             />
           </div>
@@ -584,6 +588,7 @@ function Section1Visuospatial({ speech, setAnswer, onNext, onBack, enterFromBack
             width={560}
             height={360}
             backgroundDraw={current.bg}
+            label={current.title}
             onStrokesChange={(s) => setAnswer(current.key, s.dataUrl)}
           />
         )}
@@ -1924,7 +1929,7 @@ function ResultsSummary({ set, answers, profile, onRestart, submitStatus, submit
               <button
                 type="button"
                 onClick={onRetrySubmit}
-                className="shrink-0 rounded-xl border-2 border-primary px-4 py-2 font-semibold text-primary hover:bg-primary/10"
+                className="inline-flex min-h-11 shrink-0 items-center rounded-xl border-2 border-primary px-4 py-2 font-semibold text-primary hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Gửi lại
               </button>

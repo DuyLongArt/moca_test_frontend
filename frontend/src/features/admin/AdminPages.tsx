@@ -23,7 +23,16 @@ export function AdminDashboardPage() {
 
   return (
     <AppShell title="Quản trị" nav={ADMIN_NAV}>
-      <QueryState isLoading={isLoading} error={error}>
+      <QueryState
+        isLoading={isLoading}
+        error={error}
+        isEmpty={!stats}
+        empty={
+          <p className="py-8 text-center text-sm text-on-surface-variant">
+            Chưa có số liệu thống kê.
+          </p>
+        }
+      >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((stat) => (
             <GlassCard key={stat.label}>

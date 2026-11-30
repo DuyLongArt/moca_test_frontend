@@ -220,7 +220,7 @@ export function LandingPage() {
             <button
               type="button"
               onClick={() => { setMenuOpen(false); navigate('/login') }}
-              className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm font-medium text-on-surface hover:bg-surface-container-low"
+              className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm font-medium text-on-surface hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Stethoscope size={18} className="text-primary" />
               Đăng nhập bác sĩ
@@ -460,7 +460,7 @@ export function LandingPage() {
                 setPhoneOpen(false)
                 navigate('/forgot-password?role=patient')
               }}
-              className="mt-4 w-full text-center text-sm text-primary hover:underline"
+              className="mt-4 w-full text-center text-sm text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Quên mật khẩu?
             </button>

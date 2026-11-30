@@ -157,12 +157,15 @@ export function DoctorSignupPage() {
       </form>
 
       <div className="mt-4 flex flex-col items-center gap-2">
-        <Link to="/login" className="text-sm font-medium text-primary hover:underline">
+        <Link
+          to="/login"
+          className="text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
           Đã có tài khoản? Đăng nhập
         </Link>
         <Link
           to="/entry"
-          className="inline-flex items-center gap-1 text-sm text-on-surface-variant hover:underline"
+          className="inline-flex items-center gap-1 text-sm text-on-surface-variant hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <ArrowLeft size={16} />
           Trang chủ
