@@ -1,6 +1,6 @@
 import { MocaPatientLayout } from '../../shared/components/layout/MocaPatientLayout'
 import { QueryState } from '../../shared/components/QueryState'
-import { appointmentStatusVi, formatDateTimeVi } from '../../shared/utils/format'
+import { appointmentStatusVi, dateTimeAttr, formatDateTimeVi } from '../../shared/utils/format'
 import type { Appointment } from '../../shared/types/session'
 import { usePatientAppointments } from './usePatientQueries'
 
@@ -33,7 +33,7 @@ export function PatientAppointmentsPage() {
             >
               <div>
                 <p className="font-semibold text-on-surface">{a.doctorName}</p>
-                <time className="text-xs text-on-surface-variant" dateTime={a.scheduledAt}>
+                <time className="text-xs text-on-surface-variant" dateTime={dateTimeAttr(a.scheduledAt)}>
                   {formatDateTimeVi(a.scheduledAt)}
                 </time>
               </div>

@@ -1080,6 +1080,7 @@ function LetterAVigilance({ onComplete }) {
   const pressedRef = useRef(new Set()); // indices the user pressed on
   const idxRef = useRef(-1);
   const timerRef = useRef(null);
+  const flashTimeoutRef = useRef(null);
 
   const start = () => {
     pressedRef.current = new Set();
@@ -1118,23 +1119,36 @@ function LetterAVigilance({ onComplete }) {
       // Visual feedback: flash the display green if it's an "A"
       if (ATTENTION.letterStream[idxRef.current] === ATTENTION.targetLetter) {
         setFlashA(true);
-        setTimeout(() => setFlashA(false), 200);
+        clearTimeout(flashTimeoutRef.current);
+        flashTimeoutRef.current = setTimeout(() => setFlashA(false), 200);
       }
     }
   }, []);
 
   useEffect(() => {
     const onKey = (e) => {
-      if (e.code === "Space" && phase === "running") {
-        e.preventDefault();
-        registerPress();
+      if (e.code !== "Space" || phase !== "running") return;
+      const target = e.target;
+      if (
+        target instanceof Element &&
+        target.closest('button, input, textarea, select, a, [contenteditable="true"]')
+      ) {
+        return;
       }
+      e.preventDefault();
+      registerPress();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [phase, registerPress]);
 
-  useEffect(() => () => clearTimeout(timerRef.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(timerRef.current);
+      clearTimeout(flashTimeoutRef.current);
+    },
+    [],
+  );
 
   return (
     <div className="rounded-2xl border-2 border-gray-200 p-6">

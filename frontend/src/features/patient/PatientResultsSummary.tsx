@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { AlertTriangle, CheckCircle2, FileDown } from 'lucide-react'
 import type { TestSessionSummary } from '../../shared/types/session'
-import { formatDateVi } from '../../shared/utils/format'
+import { dateTimeAttr, formatDateVi } from '../../shared/utils/format'
 
 type Props = {
   session: TestSessionSummary
@@ -12,10 +12,11 @@ export function PatientResultsSummary({
   session,
   patientName = 'Bệnh nhân',
 }: Props) {
-  const score = session.finalScore ?? session.provisionalScore ?? 0
-  const isNormal = score >= 26
+  const score = session.finalScore ?? session.provisionalScore ?? null
+  const hasScore = score !== null
+  const isNormal = score !== null && score >= 26
   const isPending = session.status === 'PENDING_REVIEW'
-  const progressWidth = Math.min(100, Math.max(0, (score / 30) * 100))
+  const progressWidth = Math.min(100, Math.max(0, ((score ?? 0) / 30) * 100))
 
   const rootRef = useRef<HTMLDivElement>(null)
   const [exporting, setExporting] = useState(false)
@@ -86,50 +87,57 @@ export function PatientResultsSummary({
       <section className="grid grid-cols-1 gap-3 md:grid-cols-3">
         <div className="stitch-glass-card relative overflow-hidden rounded-xl p-4 md:col-span-2">
           <p className="text-xs font-medium uppercase tracking-wider text-on-surface-variant">
-            {isPending ? 'Điểm tạm' : 'Tổng điểm'}
+            {!hasScore ? 'Chưa có điểm' : isPending ? 'Điểm tạm' : 'Tổng điểm'}
           </p>
           <div className="mt-0.5 flex items-baseline gap-1">
             <span className="text-5xl font-bold leading-none text-primary">
-              {score}
+              {hasScore ? score : '—'}
             </span>
             <span className="text-xl font-medium text-outline">/ 30</span>
           </div>
-          {isPending ? (
-            <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
-              <AlertTriangle size={14} />
-              Chờ bác sĩ duyệt
+          {hasScore &&
+            (isPending ? (
+              <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+                <AlertTriangle size={14} />
+                Chờ bác sĩ duyệt
+              </div>
+            ) : (
+              <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-secondary-container px-3 py-1 text-xs font-semibold text-on-secondary-container">
+                <CheckCircle2 size={14} />
+                {session.classification ?? (isNormal ? 'Nhận thức bình thường' : 'Dưới ngưỡng bình thường')}
+              </div>
+            ))}
+          {hasScore ? (
+            <div className="mt-4 space-y-1.5">
+              <div className="flex justify-between font-medium">
+                <span>Thang điểm</span>
+                <span>≥26 Bình thường</span>
+              </div>
+              <div
+                className="relative flex h-2 w-full overflow-hidden rounded-full bg-surface-container"
+                role="progressbar"
+                aria-label="Điểm MoCA"
+                aria-valuenow={score ?? 0}
+                aria-valuemin={0}
+                aria-valuemax={30}
+                aria-valuetext={isPending ? `${score}/30, chờ bác sĩ duyệt` : `${score}/30 điểm`}
+              >
+                <div
+                  className="h-full bg-primary"
+                  style={{ width: `${progressWidth}%` }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-y-0 w-0.5 bg-amber-700"
+                  style={{ left: `${(26 / 30) * 100}%` }}
+                />
+              </div>
             </div>
           ) : (
-            <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-secondary-container px-3 py-1 text-xs font-semibold text-on-secondary-container">
-              <CheckCircle2 size={14} />
-              {session.classification ?? (isNormal ? 'Nhận thức bình thường' : 'Dưới ngưỡng bình thường')}
-            </div>
+            <p className="mt-4 text-sm text-on-surface-variant">
+              Chưa có điểm để hiển thị.
+            </p>
           )}
-          <div className="mt-4 space-y-1.5">
-            <div className="flex justify-between font-medium">
-              <span>Thang điểm</span>
-              <span>≥26 Bình thường</span>
-            </div>
-            <div
-              className="relative flex h-2 w-full overflow-hidden rounded-full bg-surface-container"
-              role="progressbar"
-              aria-label="Điểm MoCA"
-              aria-valuenow={score}
-              aria-valuemin={0}
-              aria-valuemax={30}
-              aria-valuetext={isPending ? `${score}/30, chờ bác sĩ duyệt` : `${score}/30 điểm`}
-            >
-              <div
-                className="h-full bg-primary"
-                style={{ width: `${progressWidth}%` }}
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-y-0 w-0.5 bg-amber-700"
-                style={{ left: `${(26 / 30) * 100}%` }}
-              />
-            </div>
-          </div>
         </div>
 
         <div className="stitch-glass-card rounded-xl p-4">
@@ -142,7 +150,7 @@ export function PatientResultsSummary({
             <div>
               <p className="text-outline">Ngày làm bài</p>
               <p className="font-semibold">
-                <time dateTime={session.submittedAt}>{formatDateVi(session.submittedAt)}</time>
+                <time dateTime={dateTimeAttr(session.submittedAt)}>{formatDateVi(session.submittedAt)}</time>
               </p>
             </div>
             <div>
@@ -161,7 +169,7 @@ export function PatientResultsSummary({
             onClick={handleExportPdf}
             disabled={exporting}
             aria-busy={exporting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-primary py-3 text-sm font-semibold text-primary active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-primary py-3 text-sm font-semibold text-primary active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
           >
             <FileDown size={18} />
             {exporting ? 'Đang xuất…' : 'Xuất PDF'}

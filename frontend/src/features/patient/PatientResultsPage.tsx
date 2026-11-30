@@ -4,7 +4,7 @@ import { EmptyTestsState } from '../../shared/components/layout/EmptyTestsState'
 import { QueryState } from '../../shared/components/QueryState'
 import { useUiStore, type ResultsFilter } from '../../stores/uiStore'
 import { useAuthStore } from '../../stores/authStore'
-import { formatDateVi } from '../../shared/utils/format'
+import { dateTimeAttr, formatDateVi } from '../../shared/utils/format'
 import { usePatientSessions } from './usePatientQueries'
 import { PatientResultsSummary } from './PatientResultsSummary'
 import type { SessionStatus } from '../../shared/types/session'
@@ -119,7 +119,7 @@ export function PatientResultsPage() {
                           : 'border-outline-variant bg-surface-container-lowest hover:border-primary/40',
                       ].join(' ')}
                     >
-                      <time className="font-medium" dateTime={s.submittedAt}>
+                      <time className="font-medium" dateTime={dateTimeAttr(s.submittedAt)}>
                         {formatDateVi(s.submittedAt)}
                       </time>
                       <span className="ml-2 opacity-70">

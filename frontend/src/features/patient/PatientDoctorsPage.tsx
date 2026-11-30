@@ -115,7 +115,7 @@ export function PatientDoctorsPage() {
                     disabled={pickingId !== null}
                     aria-busy={pickingId === d.id}
                     onClick={() => pickClinician.mutate(d.id)}
-                    className="min-h-12 w-full rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary hover:opacity-90 disabled:opacity-50"
+                    className="min-h-12 w-full rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
                   >
                     {pickingId === d.id ? 'Đang chọn…' : 'Chọn bác sĩ này'}
                   </button>

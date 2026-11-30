@@ -23,6 +23,10 @@ export function formatDateTimeVi(iso: string): string {
     : '—'
 }
 
+export function dateTimeAttr(iso: string): string | undefined {
+  return parseDate(iso) ? iso : undefined
+}
+
 export function appointmentStatusVi(status: AppointmentStatus): string {
   const map = {
     SCHEDULED: 'Sắp tới',

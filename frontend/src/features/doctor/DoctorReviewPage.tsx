@@ -211,7 +211,7 @@ function SectionReviewCard({
               aria-label={`Giảm điểm ${section.label}`}
               disabled={displayValue <= 0}
               onClick={() => bump(-1)}
-              className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200 bg-white text-blue-800 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200 bg-white text-blue-800 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Minus size={18} />
             </button>
@@ -223,7 +223,7 @@ function SectionReviewCard({
               aria-label={`Tăng điểm ${section.label}`}
               disabled={displayValue >= section.maxPoints}
               onClick={() => bump(1)}
-              className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200 bg-white text-blue-800 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-200 bg-white text-blue-800 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Plus size={18} />
             </button>
@@ -466,7 +466,7 @@ export function DoctorReviewPage() {
             <button
               type="button"
               onClick={handleAcceptAi}
-              className="rounded-2xl border border-amber-300 bg-amber-50 px-5 py-3 font-bold text-amber-800 hover:bg-amber-100"
+              className="min-h-11 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-3 font-bold text-amber-800 hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Chấp nhận gợi ý AI
             </button>
@@ -475,7 +475,7 @@ export function DoctorReviewPage() {
               onClick={handleApprove}
               disabled={approveMutation.isPending}
               aria-busy={approveMutation.isPending}
-              className="rounded-2xl bg-primary px-5 py-3 font-bold text-on-primary hover:bg-primary-container disabled:opacity-50"
+              className="min-h-11 rounded-2xl bg-primary px-5 py-3 font-bold text-on-primary hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50"
             >
               {approveMutation.isPending ? 'Đang duyệt…' : 'Lưu & hoàn tất duyệt'}
             </button>
