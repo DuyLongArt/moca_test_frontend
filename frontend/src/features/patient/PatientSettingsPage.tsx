@@ -134,6 +134,10 @@ export function PatientSettingsPage() {
               <input
                 id="email"
                 type="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 className={inputClass}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}

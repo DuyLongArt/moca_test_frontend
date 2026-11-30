@@ -33,9 +33,9 @@ export function PatientAppointmentsPage() {
             >
               <div>
                 <p className="font-semibold text-on-surface">{a.doctorName}</p>
-                <p className="text-xs text-on-surface-variant">
+                <time className="text-xs text-on-surface-variant" dateTime={a.scheduledAt}>
                   {formatDateTimeVi(a.scheduledAt)}
-                </p>
+                </time>
               </div>
               <span
                 className={`shrink-0 rounded-full px-2 py-0.5 font-semibold ${statusClass[a.status]}`}

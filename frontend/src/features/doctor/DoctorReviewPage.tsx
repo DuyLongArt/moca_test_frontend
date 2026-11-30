@@ -70,6 +70,9 @@ function DrawingThumb({
       return
     }
 
+    setSrc(null)
+    setFailed(false)
+
     let objectUrl: string | null = null
     let cancelled = false
 

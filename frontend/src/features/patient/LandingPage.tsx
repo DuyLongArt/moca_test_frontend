@@ -427,6 +427,9 @@ export function LandingPage() {
                   id="landing-email"
                   type="email"
                   autoComplete="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   className={inputClass}
                   placeholder="patient@example.com"
                   value={email}

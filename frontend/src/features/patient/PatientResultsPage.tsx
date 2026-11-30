@@ -115,7 +115,9 @@ export function PatientResultsPage() {
                         : 'border-outline-variant bg-surface-container-lowest hover:border-primary/40',
                     ].join(' ')}
                   >
-                    <span className="font-medium">{formatDateVi(s.submittedAt)}</span>
+                    <time className="font-medium" dateTime={s.submittedAt}>
+                      {formatDateVi(s.submittedAt)}
+                    </time>
                     <span className="ml-2 opacity-70">
                       {s.finalScore ?? s.provisionalScore ?? '—'}/30
                     </span>
