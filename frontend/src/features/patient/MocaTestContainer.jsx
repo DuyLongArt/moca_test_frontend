@@ -1156,7 +1156,9 @@ function LetterAVigilance({ onComplete }) {
         )}
         {phase === "running" && (
           <button
+            type="button"
             onMouseDown={registerPress}
+            onClick={registerPress}
             onTouchStart={(e) => {
               e.preventDefault();
               registerPress();
@@ -1232,6 +1234,7 @@ function Section4Attention({ speech, answers, setAnswer, onNext, onBack, enterFr
                   <span className="text-xs font-medium text-gray-500">Nhắc lại theo chiều xuôi</span>
                   <button
                     type="button"
+                    aria-label="Nghe dãy số xuôi"
                     onClick={() => speech.speak(ATTENTION.digitsForward.join(" ... "))}
                     className="inline-flex min-h-[44px] items-center gap-1 px-2 text-primary font-medium text-xs"
                   >
@@ -1253,6 +1256,7 @@ function Section4Attention({ speech, answers, setAnswer, onNext, onBack, enterFr
                   <span className="text-xs font-medium text-gray-500">Nhắc lại theo chiều ngược</span>
                   <button
                     type="button"
+                    aria-label="Nghe dãy số ngược"
                     onClick={() => speech.speak(ATTENTION.digitsBackwardRead.join(" ... "))}
                     className="inline-flex min-h-[44px] items-center gap-1 px-2 text-primary font-medium text-xs"
                   >
@@ -1341,7 +1345,7 @@ function Section5Sentences({ set, speech, answers, setAnswer, onNext, onBack }) 
                   type="button"
                   onClick={() => speech.speak(sentence)}
                   className="shrink-0 rounded-full border border-[var(--moca-separator)] p-3 text-[var(--moca-muted)] hover:bg-[var(--moca-fill)]"
-                  aria-label="Nghe câu"
+                  aria-label={`Nghe câu ${idx + 1}`}
                 >
                   <Volume2 size={22} />
                 </button>
@@ -1639,6 +1643,7 @@ function Section8Recall({ set, speech, answers, setAnswer, onNext, onBack, secti
                   />
                   <button
                     type="button"
+                    aria-label={`Gợi ý từ ${i + 1}`}
                     onClick={() => {
                       setWord(i, { text: cur.text, used_cue: true, recording: cur.recording });
                       speech.speak(w.cue);
