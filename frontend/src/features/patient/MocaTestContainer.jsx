@@ -1965,7 +1965,7 @@ function StartScreen({ profile, setProfile, onStart, onHome }) {
               id="moca-education-years"
               type="number"
               inputMode="numeric"
-              value={profile.education_years}
+              value={profile.education_years || ''}
               onChange={(e) =>
                 setProfile({ ...profile, education_years: parseInt(e.target.value, 10) || 0 })
               }

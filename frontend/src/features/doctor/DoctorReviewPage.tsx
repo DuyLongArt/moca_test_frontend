@@ -364,7 +364,7 @@ export function DoctorReviewPage() {
 
   return (
     <AppShell title="Chấm điểm bài làm" nav={DOCTOR_NAV}>
-      <div className="pb-28 lg:pb-8">
+      <div className="pb-36 lg:pb-8">
         <GlassCard className="mb-4">
           <p className="text-sm text-slate-500">Bệnh nhân</p>
           <p className="text-xl font-bold text-slate-900">{session.patientName}</p>
@@ -462,12 +462,6 @@ export function DoctorReviewPage() {
             >
               {approveMutation.isPending ? 'Đang duyệt…' : 'Lưu & hoàn tất duyệt'}
             </button>
-            <Link
-              to="/clinician"
-              className="rounded-2xl border border-outline-variant px-5 py-3 font-medium text-on-surface-variant hover:bg-surface-container"
-            >
-              Quay lại
-            </Link>
           </div>
         </div>
       )}
