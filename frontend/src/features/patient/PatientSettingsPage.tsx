@@ -216,8 +216,8 @@ export function PatientSettingsPage() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="rounded-xl bg-secondary/10 p-2.5">
-                <Phone className="h-5 w-5 text-secondary" />
+              <div className="rounded-xl bg-primary/10 p-2.5">
+                <Phone className="h-5 w-5 text-primary" />
               </div>
               <div className="flex-1 border-b border-outline-variant/10 pb-4">
                 <p className="mb-0.5 text-xs font-semibold uppercase tracking-wider text-outline">Số điện thoại</p>
@@ -249,8 +249,8 @@ export function PatientSettingsPage() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="rounded-xl bg-secondary-container/10 p-2.5">
-                <GraduationCap className="h-5 w-5 text-secondary-container" />
+              <div className="rounded-xl bg-primary/10 p-2.5">
+                <GraduationCap className="h-5 w-5 text-primary" />
               </div>
               <div className="flex-1">
                 <p className="mb-0.5 text-xs font-semibold uppercase tracking-wider text-outline">Học vấn</p>

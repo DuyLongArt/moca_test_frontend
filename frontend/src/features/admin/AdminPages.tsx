@@ -27,7 +27,7 @@ export function AdminDashboardPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((stat) => (
             <GlassCard key={stat.label}>
-              <stat.icon size={20} className="text-blue-600" />
+              <stat.icon size={20} className="text-primary" />
               <p className="mt-2 text-sm text-slate-500">{stat.label}</p>
               <p className="text-3xl font-bold text-slate-900">{stat.value}</p>
             </GlassCard>
@@ -48,7 +48,7 @@ export function AdminDoctorsPage() {
         error={error}
         isEmpty={doctors.length === 0}
         empty={
-          <p className="py-8 text-center text-sm text-slate-500">
+          <p className="py-8 text-center text-sm text-on-surface-variant">
             Chưa có bác sĩ nào.
           </p>
         }

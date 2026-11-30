@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   BarChart3,
-  ClipboardList,
   Home,
   Menu,
   Stethoscope,
@@ -306,7 +305,7 @@ export function LandingPage() {
           onClick={goDoctor}
           className="flex flex-col items-center justify-center rounded-xl px-4 py-1.5 text-on-surface-variant"
         >
-          <ClipboardList size={22} />
+          <Stethoscope size={22} />
           <span className="text-xs">Bác sĩ</span>
         </button>
         <button

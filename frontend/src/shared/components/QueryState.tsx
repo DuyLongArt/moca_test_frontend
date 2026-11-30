@@ -32,7 +32,7 @@ export function QueryState({ isLoading, error, children, empty, isEmpty }: Props
       <div
         role="status"
         aria-live="polite"
-        className="flex items-center justify-center gap-2 py-12 text-slate-500"
+        className="flex items-center justify-center gap-2 py-12 text-on-surface-variant"
       >
         <Loader2 size={20} className="animate-spin" />
         Đang tải…
