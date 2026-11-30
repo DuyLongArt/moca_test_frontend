@@ -4,8 +4,6 @@ export const queryKeys = {
   patient: {
     sessions: (patientId: string) =>
       ['patient', patientId, 'sessions'] as const,
-    session: (patientId: string, sessionId: string) =>
-      ['patient', patientId, 'sessions', sessionId] as const,
     appointments: (patientId: string) =>
       ['patient', patientId, 'appointments'] as const,
     clinicians: (patientId: string) =>

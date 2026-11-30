@@ -500,7 +500,7 @@ function drawTrailTargets(ctx, w, h) {
 function CubeReference() {
   // Static reference cube (SVG) shown beside the blank drawing canvas.
   return (
-    <svg viewBox="0 0 200 200" className="w-full max-w-[220px]" aria-label="Hình khối vuông mẫu">
+    <svg viewBox="0 0 200 200" role="img" className="w-full max-w-[220px]" aria-label="Hình khối vuông mẫu">
       <g fill="none" stroke="#111827" strokeWidth="3" strokeLinejoin="round">
         <polygon points="40,70 120,70 120,150 40,150" />
         <polygon points="40,70 80,40 160,40 120,70" />
@@ -678,6 +678,7 @@ function useMockRecorder() {
   const recorderRef = useRef(null);
   const chunksRef = useRef([]);
   const streamRef = useRef(null);
+  const fallbackTimerRef = useRef(null);
 
   const stop = useCallback(() => {
     try {
@@ -711,14 +712,18 @@ function useMockRecorder() {
       // Simulated fallback so the flow is fully testable without a mic.
       setRecording(true);
       recorderRef.current = null;
-      setTimeout(() => {
+      fallbackTimerRef.current = setTimeout(() => {
+        fallbackTimerRef.current = null;
         setRecording(false);
         onComplete({ blobUrl: null, simulated: true });
       }, 1200);
     }
   }, []);
 
-  useEffect(() => () => stop(), [stop]);
+  useEffect(() => () => {
+    stop();
+    if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
+  }, [stop]);
   return { recording, start, stop };
 }
 
@@ -730,6 +735,7 @@ function useSentenceRecorder() {
   const chunksRef = useRef([]);
   const streamRef = useRef(null);
   const asrRef = useRef(null);
+  const fallbackTimerRef = useRef(null);
 
   const stop = useCallback(() => {
     try {
@@ -769,7 +775,8 @@ function useSentenceRecorder() {
       setRecording(true);
     } catch {
       setRecording(true);
-      setTimeout(() => {
+      fallbackTimerRef.current = setTimeout(() => {
+        fallbackTimerRef.current = null;
         setRecording(false);
         onComplete({ blobUrl: null, transcript: "", asrSupported: false, simulated: true });
       }, 1200);
@@ -779,6 +786,7 @@ function useSentenceRecorder() {
   useEffect(() => () => {
     stop();
     if (streamRef.current) streamRef.current.getTracks().forEach((t) => t.stop());
+    if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
   }, [stop]);
 
   return { recording, processing, start, stop };
@@ -887,7 +895,7 @@ function RecorderButton({ label, value, onSaved, onStart, compact = false, showP
           <button
             type="button"
             onClick={beginRecording}
-            className="min-h-[42px] min-w-[42px] rounded-2xl bg-amber-700 !text-white hover:bg-amber-800 p-3"
+            className="min-h-[44px] min-w-[44px] rounded-2xl bg-amber-700 !text-white hover:bg-amber-800 p-3"
             title={label}
             aria-label={label}
           >
@@ -897,7 +905,7 @@ function RecorderButton({ label, value, onSaved, onStart, compact = false, showP
           <button
             type="button"
             onClick={rec.stop}
-            className="min-h-[42px] min-w-[42px] rounded-2xl bg-amber-800 !text-white hover:bg-amber-900 animate-pulse p-3"
+            className="min-h-[44px] min-w-[44px] rounded-2xl bg-amber-800 !text-white hover:bg-amber-900 animate-pulse p-3"
             title="Dừng ghi"
             aria-label="Dừng ghi"
           >
@@ -908,7 +916,7 @@ function RecorderButton({ label, value, onSaved, onStart, compact = false, showP
           <button
             type="button"
             onClick={() => setPlaying(!playing)}
-            className="min-h-[42px] min-w-[42px] rounded-2xl bg-primary !text-white hover:bg-primary/90 p-3"
+            className="min-h-[44px] min-w-[44px] rounded-2xl bg-primary !text-white hover:bg-primary/90 p-3"
             title="Nghe lại"
             aria-label="Nghe lại bản ghi"
           >

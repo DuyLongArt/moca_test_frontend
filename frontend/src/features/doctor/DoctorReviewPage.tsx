@@ -461,6 +461,7 @@ export function DoctorReviewPage() {
               type="button"
               onClick={handleApprove}
               disabled={approveMutation.isPending}
+              aria-busy={approveMutation.isPending}
               className="rounded-2xl bg-primary px-5 py-3 font-bold text-on-primary hover:bg-primary-container disabled:opacity-50"
             >
               {approveMutation.isPending ? 'Đang duyệt…' : 'Lưu & hoàn tất duyệt'}
