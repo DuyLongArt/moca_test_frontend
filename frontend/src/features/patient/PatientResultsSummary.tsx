@@ -111,7 +111,7 @@ export function PatientResultsSummary({
               <span>≥26 Bình thường</span>
             </div>
             <div
-              className="flex h-2 w-full overflow-hidden rounded-full bg-surface-container"
+              className="relative flex h-2 w-full overflow-hidden rounded-full bg-surface-container"
               role="progressbar"
               aria-label="Điểm MoCA"
               aria-valuenow={score}
@@ -122,6 +122,11 @@ export function PatientResultsSummary({
               <div
                 className="h-full bg-primary"
                 style={{ width: `${progressWidth}%` }}
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-y-0 w-0.5 bg-amber-700"
+                style={{ left: `${(26 / 30) * 100}%` }}
               />
             </div>
           </div>

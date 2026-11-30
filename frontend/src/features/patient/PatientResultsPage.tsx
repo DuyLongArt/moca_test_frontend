@@ -33,6 +33,12 @@ export function PatientResultsPage() {
   const setFilter = useUiStore((s) => s.setPatientResultsFilter)
   const patientName = useAuthStore((s) => s.user?.fullName)
 
+  const counts: Record<ResultsFilter, number> = {
+    all: data.length,
+    pending: data.filter((s) => s.status === 'PENDING_REVIEW').length,
+    final: data.filter((s) => s.status === 'FINALIZED').length,
+  }
+
   const filtered = data.filter((r) => {
     if (filter === 'pending') return r.status === 'PENDING_REVIEW'
     if (filter === 'final') return r.status === 'FINALIZED'
@@ -69,6 +75,7 @@ export function PatientResultsPage() {
             ].join(' ')}
           >
             {f.label}
+            <span className="ml-1 text-xs opacity-75">({counts[f.id]})</span>
           </button>
         ))}
       </div>

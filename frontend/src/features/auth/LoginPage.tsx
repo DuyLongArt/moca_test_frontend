@@ -65,6 +65,7 @@ export function LoginPage() {
               id="password"
               type={showPassword ? 'text' : 'password'}
               className={authInputClass}
+              style={{ paddingRight: '4rem' }}
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
