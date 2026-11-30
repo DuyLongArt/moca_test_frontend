@@ -33,7 +33,7 @@ export function ForgotPasswordPage() {
     return (
       <AuthPageShell
         title="Kiểm tra email"
-        subtitle="Chúng tôi đã gửi liên kết đặt lại mật khẩu."
+        subtitle="Nếu tài khoản tồn tại, liên kết đặt lại sẽ được gửi qua email."
       >
         <div className="flex flex-col items-center gap-4 py-4 text-center">
           <MailCheck size={44} className="text-primary" />

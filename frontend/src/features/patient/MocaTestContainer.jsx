@@ -1046,7 +1046,7 @@ function Section3Memory({ set, speech, answers, setAnswer, onNext, onBack, markS
                   : "bg-gray-50 border-gray-200 text-gray-300")
               }
             >
-              {revealed >= idx ? w : "•••"}
+              {revealed >= idx ? "✓" : "•••"}
             </div>
           ))}
         </div>
@@ -1358,7 +1358,7 @@ function Section5Sentences({ set, speech, answers, setAnswer, onNext, onBack }) 
             <div key={idx} className="moca-panel p-5">
               <div className="flex items-start justify-between gap-3 mb-4">
                 <p className="text-lg font-medium text-[var(--moca-text)] flex-1 leading-relaxed">
-                  "{sentence}"
+                  Câu {idx + 1} — nghe và nhắc lại
                 </p>
                 <button
                   type="button"

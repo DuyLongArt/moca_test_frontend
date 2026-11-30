@@ -86,6 +86,7 @@ export function ResetPasswordPage() {
               id="new-password"
               type={showPassword ? 'text' : 'password'}
               className={authInputClass}
+              style={{ paddingRight: '4rem' }}
               placeholder="Tối thiểu 8 ký tự"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
