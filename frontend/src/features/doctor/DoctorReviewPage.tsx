@@ -97,16 +97,20 @@ function DrawingThumb({
 
   return (
     <figure className="flex flex-col items-center gap-1">
-      <div className="flex h-20 w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <div className="flex h-20 w-full items-center justify-center overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest">
         {src ? (
           <img src={src} alt={label} className="max-h-full max-w-full object-contain" />
         ) : (
-          <span className="px-2 text-center text-xs text-slate-400">
+          <span
+            role={failed ? 'alert' : 'status'}
+            aria-label={`${label}: ${failed ? 'Không tải được' : 'Đang tải…'}`}
+            className="px-2 text-center text-xs text-on-surface-variant"
+          >
             {failed ? 'Không tải được' : 'Đang tải…'}
           </span>
         )}
       </div>
-      <figcaption className="text-xs text-slate-500">{label}</figcaption>
+      <figcaption className="text-xs text-on-surface-variant">{label}</figcaption>
     </figure>
   )
 }

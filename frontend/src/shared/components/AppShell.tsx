@@ -69,7 +69,7 @@ export function AppShell({
                 end
                 className={({ isActive }) =>
                   [
-                    'inline-flex min-h-11 items-center whitespace-nowrap rounded-xl px-3 py-1.5 text-sm font-medium transition-colors',
+                    'inline-flex min-h-11 items-center whitespace-nowrap rounded-xl px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
                     isActive
                       ? 'bg-primary/10 text-primary'
                       : 'text-on-surface-variant hover:bg-surface-container',

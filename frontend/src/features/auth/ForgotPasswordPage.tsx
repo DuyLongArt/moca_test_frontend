@@ -99,7 +99,7 @@ export function ForgotPasswordPage() {
       <div className="mt-4 text-center">
         <Link
           to={role === 'patient' ? '/entry' : '/login'}
-          className="inline-flex items-center gap-1 text-sm text-on-surface-variant hover:underline"
+          className="inline-flex items-center gap-1 text-sm text-on-surface-variant hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <ArrowLeft size={16} />
           Về đăng nhập

@@ -95,7 +95,7 @@ export function ResetPasswordPage() {
             />
             <button
               type="button"
-              className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-on-surface-variant"
+              className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-on-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
             >
@@ -140,7 +140,7 @@ export function ResetPasswordPage() {
       <div className="mt-4 text-center">
         <Link
           to={role === 'patient' ? '/forgot-password?role=patient' : '/forgot-password'}
-          className="inline-flex items-center gap-1 text-sm text-on-surface-variant hover:underline"
+          className="inline-flex items-center gap-1 text-sm text-on-surface-variant hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <ArrowLeft size={16} />
           Yêu cầu liên kết mới

@@ -857,7 +857,7 @@ function SentenceRecorder({ label, expectedSentence, value, onSaved }) {
         <button
           type="button"
           onClick={() => setPlaying(!playing)}
-          className="moca-btn-ghost mt-3 !w-auto !min-h-0 px-4 py-2"
+          className="moca-btn-ghost mt-3 !w-auto px-4 py-2"
         >
           <Play size={18} /> Nghe lại
         </button>
@@ -1433,7 +1433,7 @@ function Section6Fluency({ set, speech, answers, setAnswer, onNext, onBack }) {
             <span className="text-3xl font-bold tabular-nums">{fmtMMSS(seconds)}</span>
           </div>
           {!running && !finished && (
-            <button onClick={start} className="rounded-xl bg-primary px-4 py-2 text-on-primary font-bold hover:bg-primary/90" style={{ fontSize: "0.875rem" }}>
+            <button onClick={start} className="min-h-11 rounded-xl bg-primary px-4 py-2 text-on-primary font-bold hover:bg-primary/90" style={{ fontSize: "0.875rem" }}>
               Bắt đầu
             </button>
           )}
@@ -1951,7 +1951,7 @@ function StartScreen({ profile, setProfile, onStart, onHome }) {
         <button
           type="button"
           onClick={onHome}
-          className="mb-4 flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+          className="mb-4 flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline"
         >
           <ArrowLeft size={16} />
           Trang chủ
@@ -2130,7 +2130,7 @@ export default function MocaTestContainer() {
           <button
             type="button"
             onClick={() => { if (confirm('Thoát bài kiểm tra? Dữ liệu sẽ không được lưu.')) navigate('/patient'); }}
-            className="mb-3 flex items-center gap-1 text-sm font-medium text-[var(--moca-muted)] hover:text-primary"
+            className="mb-3 flex min-h-11 items-center gap-1 text-sm font-medium text-[var(--moca-muted)] hover:text-primary"
           >
             <ArrowLeft size={16} />
             Thoát
@@ -2156,7 +2156,7 @@ export default function MocaTestContainer() {
           <button
             type="button"
             onClick={() => navigate('/patient')}
-            className="mb-3 flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+            className="mb-3 flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline"
           >
             <ArrowLeft size={16} />
             Trang chủ

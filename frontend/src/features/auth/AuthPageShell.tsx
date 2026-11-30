@@ -48,7 +48,7 @@ export const authInputClass =
   'stitch-input w-full h-11 px-4 bg-surface-container-lowest border border-outline-variant rounded-lg text-sm text-on-surface placeholder:text-outline transition-all duration-200'
 
 export const authPrimaryBtn =
-  'flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-on-primary shadow-sm transition-all active:scale-[0.98] disabled:opacity-60'
+  'flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-on-primary shadow-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98] disabled:opacity-60'
 
 export const authSecondaryBtn =
-  'flex h-11 flex-1 items-center justify-center rounded-lg border border-outline-variant bg-surface text-sm font-medium text-primary transition-all hover:border-primary/40 active:scale-[0.98]'
+  'flex h-11 flex-1 items-center justify-center rounded-lg border border-outline-variant bg-surface text-sm font-medium text-primary transition-all hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98]'

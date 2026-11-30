@@ -90,7 +90,7 @@ export function PatientSettingsPage() {
               <button
                 type="button"
                 onClick={startEdit}
-                className="inline-flex items-center gap-2 rounded-lg border border-outline-variant px-4 py-2 text-sm font-medium text-primary"
+                className="inline-flex items-center gap-2 rounded-lg border border-outline-variant px-4 py-2 text-sm font-medium text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <Pencil size={16} />
                 Chỉnh sửa hồ sơ
@@ -193,7 +193,7 @@ export function PatientSettingsPage() {
                   setSaved(false)
                   setEditing(false)
                 }}
-                className="flex-1 rounded-lg border border-outline-variant py-2.5 text-sm font-medium"
+                className="flex-1 rounded-lg border border-outline-variant py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Hủy
               </button>
@@ -201,7 +201,7 @@ export function PatientSettingsPage() {
                 type="submit"
                 disabled={updateProfile.isPending}
                 aria-busy={updateProfile.isPending}
-                className="flex-1 rounded-lg bg-primary py-2.5 text-sm font-medium text-on-primary disabled:opacity-60"
+                className="flex-1 rounded-lg bg-primary py-2.5 text-sm font-medium text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
               >
                 {updateProfile.isPending ? 'Đang lưu…' : 'Lưu'}
               </button>

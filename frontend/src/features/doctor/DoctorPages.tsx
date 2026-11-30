@@ -66,7 +66,7 @@ export function DoctorDashboardPage() {
               </div>
               <Link
                 to={`/clinician/reviews/${item.id}`}
-                className="rounded-2xl bg-primary px-4 py-2 text-center text-sm font-bold text-on-primary hover:bg-primary-container"
+                className="inline-flex min-h-11 items-center justify-center rounded-2xl bg-primary px-4 py-2 text-center text-sm font-bold text-on-primary hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Chấm điểm
               </Link>
