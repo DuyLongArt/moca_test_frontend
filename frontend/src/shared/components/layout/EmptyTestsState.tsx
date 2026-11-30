@@ -13,7 +13,7 @@ export function EmptyTestsState() {
       </p>
       <Link
         to="/patient/test"
-        className="mt-4 flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-on-primary active:scale-95"
+        className="mt-4 flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-on-primary active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         Bắt đầu kiểm tra
       </Link>

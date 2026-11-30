@@ -4,11 +4,10 @@ import { resolveBreadcrumbs, type BreadcrumbCrumb } from '../../lib/breadcrumbs'
 
 type Props = {
   items?: BreadcrumbCrumb[]
-  variant?: 'stitch' | 'glass'
   className?: string
 }
 
-export function MocaBreadcrumb({ items, variant = 'stitch', className = '' }: Props) {
+export function MocaBreadcrumb({ items, className = '' }: Props) {
   const { pathname } = useLocation()
   const crumbs = items ?? resolveBreadcrumbs(pathname)
 
@@ -16,17 +15,11 @@ export function MocaBreadcrumb({ items, variant = 'stitch', className = '' }: Pr
 
   const crumbBase = 'inline-flex items-center !min-h-0 py-0 !text-sm leading-none'
 
-  const linkClass =
-    variant === 'stitch'
-      ? `${crumbBase} text-on-surface-variant transition-colors hover:text-primary`
-      : `${crumbBase} text-slate-500 transition-colors hover:text-blue-600`
+  const linkClass = `${crumbBase} text-on-surface-variant transition-colors hover:text-primary`
 
-  const currentClass =
-    variant === 'stitch'
-      ? `${crumbBase} font-medium text-on-surface`
-      : `${crumbBase} font-medium text-slate-900`
+  const currentClass = `${crumbBase} font-medium text-on-surface`
 
-  const sepClass = variant === 'stitch' ? 'text-outline shrink-0' : 'text-slate-300 shrink-0'
+  const sepClass = 'text-outline shrink-0'
 
   return (
     <nav aria-label="Đường dẫn" className={`w-full ${className}`}>

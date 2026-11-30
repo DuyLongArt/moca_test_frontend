@@ -50,7 +50,7 @@ export function AppShell({
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-2 rounded-2xl border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm font-medium text-on-surface-variant hover:bg-surface-container"
+              className="inline-flex items-center gap-2 rounded-2xl border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm font-medium text-on-surface-variant hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <LogOut size={16} />
               Đăng xuất
@@ -90,7 +90,7 @@ export function AppShell({
           fitViewport ? 'app-shell__main--center' : '',
         ].join(' ')}
       >
-        <MocaBreadcrumb items={breadcrumbs} variant="glass" className="mb-3" />
+        <MocaBreadcrumb items={breadcrumbs} className="mb-3" />
         {children}
       </main>
     </div>

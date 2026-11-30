@@ -105,7 +105,7 @@ export function PatientResultsPage() {
                       'shrink-0 rounded-lg border px-3 py-1.5 text-left text-xs transition',
                       s.id === activeSession.id
                         ? 'border-primary bg-primary-fixed text-on-primary-fixed-variant'
-                        : 'border-outline-variant bg-white hover:border-primary/40',
+                        : 'border-outline-variant bg-surface-container-lowest hover:border-primary/40',
                     ].join(' ')}
                   >
                     <span className="font-medium">{formatDateVi(s.submittedAt)}</span>

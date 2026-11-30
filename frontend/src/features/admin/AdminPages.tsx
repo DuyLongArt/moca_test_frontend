@@ -28,8 +28,8 @@ export function AdminDashboardPage() {
           {cards.map((stat) => (
             <GlassCard key={stat.label}>
               <stat.icon size={20} className="text-primary" />
-              <p className="mt-2 text-sm text-slate-500">{stat.label}</p>
-              <p className="text-3xl font-bold text-slate-900">{stat.value}</p>
+              <p className="mt-2 text-sm text-on-surface-variant">{stat.label}</p>
+              <p className="text-3xl font-bold text-on-surface">{stat.value}</p>
             </GlassCard>
           ))}
         </div>
@@ -57,14 +57,16 @@ export function AdminDoctorsPage() {
           {doctors.map((d) => (
             <GlassCard key={d.id} className="flex justify-between gap-4">
               <div>
-                <p className="font-bold text-slate-900">{d.name}</p>
-                <p className="text-sm text-slate-600">
+                <p className="font-bold text-on-surface">{d.name}</p>
+                <p className="text-sm text-on-surface-variant">
                   {d.specialty} · {d.patientCount} bệnh nhân
                 </p>
               </div>
               <span
                 className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${
-                  d.active ? 'bg-primary/10 text-primary' : 'bg-slate-100 text-slate-600'
+                  d.active
+                    ? 'bg-primary/10 text-primary'
+                    : 'bg-surface-container text-on-surface-variant'
                 }`}
               >
                 {d.active ? 'Hoạt động' : 'Tắt'}

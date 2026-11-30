@@ -204,7 +204,7 @@ export function LandingPage() {
           ref={menuButtonRef}
           type="button"
           onClick={() => setMenuOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-low"
+          className="flex h-12 w-12 items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           aria-label={menuOpen ? 'Đóng menu' : 'Mở menu'}
           aria-expanded={menuOpen}
           aria-controls="landing-menu"
@@ -256,7 +256,7 @@ export function LandingPage() {
             <button
               type="button"
               onClick={openPhoneSheet}
-              className="flex h-14 min-h-12 items-center justify-center rounded-xl bg-primary text-base font-bold text-on-primary transition active:scale-[0.98]"
+              className="flex h-14 min-h-12 items-center justify-center rounded-xl bg-primary text-base font-bold text-on-primary transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Bắt đầu kiểm tra
             </button>
@@ -353,7 +353,7 @@ export function LandingPage() {
               <button
                 type="button"
                 onClick={() => setPhoneOpen(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-low"
+                className="flex h-12 w-12 items-center justify-center rounded-xl text-on-surface-variant hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 aria-label="Đóng"
               >
                 <X size={20} />
