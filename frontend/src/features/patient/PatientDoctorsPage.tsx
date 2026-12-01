@@ -49,7 +49,7 @@ export function PatientDoctorsPage() {
             >
               {/* Header */}
               <div className="flex items-start gap-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary">
+                <div aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary">
                   {d.name.charAt(0)}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -57,7 +57,7 @@ export function PatientDoctorsPage() {
                     <p className="font-semibold text-on-surface">{d.name}</p>
                     {d.isCurrent && (
                       <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-800">
-                        <Star size={10} />
+                        <Star size={10} aria-hidden />
                         Đang phụ trách
                       </span>
                     )}
@@ -70,19 +70,19 @@ export function PatientDoctorsPage() {
               <div className="mt-3 space-y-2 border-t border-outline-variant/50 pt-3 text-sm">
                 {d.workplace && (
                   <div className="flex items-center gap-2 text-on-surface-variant">
-                    <MapPin size={14} className="shrink-0" />
+                    <MapPin size={14} className="shrink-0" aria-hidden />
                     <span>{d.workplace}</span>
                   </div>
                 )}
                 {d.experience && (
                   <div className="flex items-center gap-2 text-on-surface-variant">
-                    <Star size={14} className="shrink-0" />
+                    <Star size={14} className="shrink-0" aria-hidden />
                     <span>Kinh nghiệm: {d.experience}</span>
                   </div>
                 )}
                 {d.phone && phoneDigitCount(d.phone) > 0 && (
                   <div className="flex items-center gap-2 text-on-surface-variant">
-                    <Phone size={14} className="shrink-0" />
+                    <Phone size={14} className="shrink-0" aria-hidden />
                     <a
                       href={`tel:${normalizePhone(d.phone)}`}
                       className="!min-h-0 py-0 text-sm leading-none text-primary hover:underline break-all"
@@ -93,7 +93,7 @@ export function PatientDoctorsPage() {
                 )}
                 {d.email && (
                   <div className="flex items-center gap-2 text-on-surface-variant">
-                    <Mail size={14} className="shrink-0" />
+                    <Mail size={14} className="shrink-0" aria-hidden />
                     <a
                       href={`mailto:${d.email}`}
                       className="!min-h-0 py-0 text-sm leading-none text-primary hover:underline break-all"

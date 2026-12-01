@@ -37,7 +37,7 @@ export function DoctorDashboardPage() {
       </div>
 
       <h2 className="mb-2 flex shrink-0 items-center gap-2 text-base font-bold text-on-surface">
-        <AlertCircle size={20} className="text-amber-600" />
+        <AlertCircle size={20} className="text-amber-600" aria-hidden />
         Hàng chờ chấm điểm
       </h2>
 
