@@ -263,7 +263,7 @@ export function LandingPage() {
             <button
               type="button"
               onClick={goDoctor}
-              className="hidden h-14 min-h-12 items-center justify-center rounded-xl border-2 border-primary text-base font-bold text-primary transition active:scale-[0.98] md:flex"
+              className="hidden h-14 min-h-12 items-center justify-center rounded-xl border-2 border-primary text-base font-bold text-primary transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:flex"
             >
               Bác sĩ
             </button>
@@ -449,7 +449,7 @@ export function LandingPage() {
               type="submit"
               disabled={submitting}
               aria-busy={submitting}
-              className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary text-base font-bold text-on-primary disabled:opacity-60"
+              className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary text-base font-bold text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
             >
               {submitting ? 'Đang xử lý…' : 'Bắt đầu đánh giá'}
               <ArrowRight size={20} />

@@ -122,6 +122,7 @@ export function PatientSettingsPage() {
                 id="fullName"
                 ref={fullNameRef}
                 className={inputClass}
+                autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 required

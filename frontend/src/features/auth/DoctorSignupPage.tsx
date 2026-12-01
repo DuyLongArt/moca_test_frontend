@@ -60,6 +60,7 @@ export function DoctorSignupPage() {
           <input
             id="fullName"
             className={authInputClass}
+            autoComplete="name"
             placeholder="BS. Nguyễn Văn A"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
