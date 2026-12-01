@@ -1,42 +1,42 @@
-import { Brain, CalendarDays, ClipboardList, UserRound } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { MocaPatientLayout } from '../../shared/components/layout/MocaPatientLayout'
-import { useHealth } from '../../shared/hooks/useHealth'
+import { Brain, CalendarDays, ClipboardList, UserRound } from "lucide-react";
+import { Link } from "react-router-dom";
+import { MocaPatientLayout } from "../../shared/components/layout/MocaPatientLayout";
+import { useHealth } from "../../shared/hooks/useHealth";
 
 const MENU = [
   {
-    to: '/patient/test',
-    label: 'Làm test MoCA',
-    desc: 'Bài kiểm tra 9 phần',
+    to: "/patient/test",
+    label: "Làm test MoCA",
+    desc: "Bài kiểm tra 9 phần",
     icon: Brain,
-    color: 'bg-primary text-on-primary',
+    color: "bg-primary text-on-primary",
   },
   {
-    to: '/patient/results',
-    label: 'Kết quả',
-    desc: 'Điểm tạm & chính thức',
+    to: "/patient/results",
+    label: "Kết quả",
+    desc: "Điểm tạm & chính thức",
     icon: ClipboardList,
-    color: 'bg-secondary text-on-primary',
+    color: "bg-secondary text-on-primary",
   },
   {
-    to: '/patient/appointments',
-    label: 'Lịch khám',
-    desc: 'Lịch hẹn sắp tới',
+    to: "/patient/appointments",
+    label: "Lịch khám",
+    desc: "Lịch hẹn sắp tới",
     icon: CalendarDays,
-    color: 'bg-surface-container-high text-on-surface',
+    color: "bg-surface-container-high text-on-surface",
   },
   {
-    to: '/patient/clinicians',
-    label: 'Đổi bác sĩ',
-    desc: 'Bác sĩ phụ trách',
+    to: "/patient/clinicians",
+    label: "Đổi bác sĩ",
+    desc: "Bác sĩ phụ trách",
     icon: UserRound,
-    color: 'bg-surface-container-high text-on-surface',
+    color: "bg-surface-container-high text-on-surface",
   },
-]
+];
 
 export function PatientHomePage() {
-  const showDevHealth = import.meta.env.DEV
-  const { data: health, isError } = useHealth({ enabled: showDevHealth })
+  const showDevHealth = import.meta.env.DEV;
+  const { data: health, isError } = useHealth({ enabled: showDevHealth });
 
   return (
     <MocaPatientLayout fitViewport>
@@ -53,7 +53,9 @@ export function PatientHomePage() {
           </p>
         )}
         {showDevHealth && isError && (
-          <p role="alert" className="text-xs text-error">Không kết nối được API</p>
+          <p role="alert" className="text-xs text-error">
+            Không kết nối được API
+          </p>
         )}
       </section>
 
@@ -67,7 +69,7 @@ export function PatientHomePage() {
             <div
               className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg ${item.color} sm:h-15 sm:w-15`}
             >
-              <item.icon size={20} />
+              <item.icon size={20} aria-hidden />
             </div>
             <div>
               <h3 className="text-sm font-semibold text-on-surface sm:text-base">
@@ -81,5 +83,5 @@ export function PatientHomePage() {
         ))}
       </div>
     </MocaPatientLayout>
-  )
+  );
 }
