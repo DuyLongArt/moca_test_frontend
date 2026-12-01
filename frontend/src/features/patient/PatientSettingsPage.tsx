@@ -90,9 +90,9 @@ export function PatientSettingsPage() {
               <button
                 type="button"
                 onClick={startEdit}
-                className="inline-flex items-center gap-2 rounded-lg border border-outline-variant px-4 py-2 text-sm font-medium text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-outline-variant px-4 py-2 text-sm font-medium text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <Pencil size={16} />
+                <Pencil size={16} aria-hidden />
                 Chỉnh sửa hồ sơ
               </button>
               {saved && (
@@ -179,6 +179,7 @@ export function PatientSettingsPage() {
               <input
                 id="edu"
                 type="number"
+                inputMode="numeric"
                 min={0}
                 max={30}
                 className={inputClass}
@@ -194,7 +195,7 @@ export function PatientSettingsPage() {
                   setSaved(false)
                   setEditing(false)
                 }}
-                className="flex-1 rounded-lg border border-outline-variant py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="min-h-11 flex-1 rounded-lg border border-outline-variant py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Hủy
               </button>
@@ -202,7 +203,7 @@ export function PatientSettingsPage() {
                 type="submit"
                 disabled={updateProfile.isPending}
                 aria-busy={updateProfile.isPending}
-                className="flex-1 rounded-lg bg-primary py-2.5 text-sm font-medium text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
+                className="min-h-11 flex-1 rounded-lg bg-primary py-2.5 text-sm font-medium text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
               >
                 {updateProfile.isPending ? 'Đang lưu…' : 'Lưu'}
               </button>
