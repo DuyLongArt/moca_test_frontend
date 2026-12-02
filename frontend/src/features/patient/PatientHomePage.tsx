@@ -59,9 +59,14 @@ export function PatientHomePage() {
         )}
       </section>
 
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      <div
+        role="list"
+        aria-label="Chức năng chính"
+        className="mt-4 grid grid-cols-2 gap-3"
+      >
         {MENU.map((item) => (
           <Link
+            role="listitem"
             key={item.to}
             to={item.to}
             className="group flex flex-col items-start gap-2 rounded-xl border border-outline-variant bg-surface-container-lowest p-3 text-left transition-all hover:border-primary/40 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-row sm:gap-3 sm:p-4"

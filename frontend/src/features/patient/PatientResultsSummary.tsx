@@ -98,12 +98,12 @@ export function PatientResultsSummary({
           {hasScore &&
             (isPending ? (
               <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
-                <AlertTriangle size={14} />
+                <AlertTriangle size={14} aria-hidden />
                 Chờ bác sĩ duyệt
               </div>
             ) : (
               <div className="mt-2 inline-flex items-center gap-2 rounded-full bg-secondary-container px-3 py-1 text-xs font-semibold text-on-secondary-container">
-                <CheckCircle2 size={14} />
+                <CheckCircle2 size={14} aria-hidden />
                 {session.classification ?? (isNormal ? 'Nhận thức bình thường' : 'Dưới ngưỡng bình thường')}
               </div>
             ))}

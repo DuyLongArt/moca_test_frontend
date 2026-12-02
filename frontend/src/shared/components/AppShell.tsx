@@ -59,7 +59,7 @@ export function AppShell({
         </div>
         {nav.length > 0 && (
           <nav
-            aria-label="Điều hướng"
+            aria-label="Điều hướng chính"
             className="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 pb-2"
           >
             {nav.map((item) => (
