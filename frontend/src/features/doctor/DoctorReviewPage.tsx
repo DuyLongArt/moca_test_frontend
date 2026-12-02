@@ -215,8 +215,14 @@ function SectionReviewCard({
             >
               <Minus size={18} />
             </button>
-            <span className="min-w-[3rem] text-center text-xl font-bold text-blue-700">
+            <span
+              className="min-w-[3rem] text-center text-xl font-bold text-blue-700"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
               {displayValue}
+              <span className="sr-only"> trên {section.maxPoints} điểm</span>
             </span>
             <button
               type="button"

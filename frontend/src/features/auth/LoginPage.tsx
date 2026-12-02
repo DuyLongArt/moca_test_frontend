@@ -55,6 +55,8 @@ export function LoginPage() {
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? 'login-error' : undefined}
             required
           />
         </div>
@@ -73,6 +75,8 @@ export function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? 'login-error' : undefined}
               required
             />
             <button
@@ -96,7 +100,7 @@ export function LoginPage() {
         </div>
 
         {error && (
-          <p className="text-sm text-error" role="alert">
+          <p id="login-error" className="text-sm text-error" role="alert">
             {error}
           </p>
         )}

@@ -36,9 +36,9 @@ export function PatientAppointmentsPage() {
           </div>
         }
       >
-        <div className="space-y-2">
+        <ul role="list" className="space-y-2">
           {data.map((a) => (
-            <div
+            <li
               key={a.id}
               className="flex items-start justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-3"
             >
@@ -56,9 +56,9 @@ export function PatientAppointmentsPage() {
               >
                 {appointmentStatusVi(a.status)}
               </span>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </QueryState>
     </MocaPatientLayout>
   );
